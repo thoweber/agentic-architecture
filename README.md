@@ -4,6 +4,8 @@
 
 **Agentic Architecture** is a tool-agnostic conceptual framework and mental model that extends [Continuous Architecture](https://continuous-architecture.org/) for AI-assisted software engineering. As autonomous coding agents compress implementation cycles from weeks into minutes, the primary engineering bottleneck shifts from writing syntax to preserving system-wide **conceptual integrity**, quality attributes, and shared human understanding. Agentic Architecture bridges unguided "vibe coding" and rigid, specification-heavy waterfalls—helping human teams and autonomous agents build and evolve software rapidly without sacrificing structural coherence.
 
+![](/home/developer/projects/agentic-architecture/img/6_principles_agentic_architecture.png)
+
 - **Docs, Prose & Visuals:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (`CC-BY-SA-4.0`)
 - **Code, Scripts & Code Examples:** [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`Apache-2.0`)
 
