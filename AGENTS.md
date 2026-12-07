@@ -44,10 +44,10 @@ Agentic Architecture separates two distinct scopes:
 
 | File | Role |
 |---|---|
-| `index.md` | Canonical English guide (Executive Summary, Chapters 1–10, Glossary, Illustrative Blueprint). |
-| `agentic-architecture-manifesto.md` | One-page English manifesto; must stay in 1:1 pillar-title and terminology parity with `index.md` §1.4. |
-| `index.de.md` | German edition of the guide; synchronized to `index.md`. |
-| `agentic-architecture-manifesto.de.md` | German manifesto; must stay in 1:1 pillar-title parity with `index.de.md` §1.4. |
+| `agentic-architecture-guide.md` | Canonical English guide (Executive Summary, Chapters 1–10, Glossary, Illustrative Blueprint). |
+| `agentic-architecture-manifesto.md` | One-page English manifesto; must stay in 1:1 pillar-title and terminology parity with `agentic-architecture-guide.md` §1.4. |
+| `agentic-architecture-guide.de.md` | German edition of the guide; synchronized to `agentic-architecture-guide.md`. |
+| `agentic-architecture-manifesto.de.md` | German manifesto; must stay in 1:1 pillar-title parity with `agentic-architecture-guide.de.md` §1.4. |
 
 ---
 
@@ -56,7 +56,7 @@ Agentic Architecture separates two distinct scopes:
 - **Progressive disclosure & tool neutrality:** Keep main chapters tool- and layout-agnostic; concrete folder examples belong solely in Appendix B.
 - **One canonical home per concept:** Avoid duplicating full explanations across chapters—link back via `§X.Y` instead, and bold key terms only on their first defining use.
 - **Principle & pillar consistency:** Always cite principles by exact handle (e.g., `P3 – Just-in-Time Decisions`) and keep the 8 pillar titles identical between guide and manifesto.
-- **Cross-file synchronization:** Updating English concepts requires checking `agentic-architecture-manifesto.md` and syncing the German editions (`index.de.md`, `agentic-architecture-manifesto.de.md`).
+- **Cross-file synchronization:** Updating English concepts requires checking `agentic-architecture-manifesto.md` and syncing the German editions (`agentic-architecture-guide.de.md`, `agentic-architecture-manifesto.de.md`).
 - **Skills to activate:**
-  - When authoring, editing, or reviewing English prose (`index.md`, `agentic-architecture-manifesto.md`), load **`.agents/skills/agentic-architecture-author/SKILL.md`**.
-  - When translating or updating German editions (`index.de.md`, `agentic-architecture-manifesto.de.md`), load **`.agents/skills/agentic-architecture-de-translator/SKILL.md`**.
+  - When authoring, editing, or reviewing English prose (`agentic-architecture-guide.md`, `agentic-architecture-manifesto.md`), load **`.agents/skills/agentic-architecture-author/SKILL.md`**.
+  - When translating or updating German editions (`agentic-architecture-guide.de.md`, `agentic-architecture-manifesto.de.md`), load **`.agents/skills/agentic-architecture-de-translator/SKILL.md`**.

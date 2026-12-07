@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic guardrail verification for index.md and agentic-architecture-manifesto.md."""
+"""Deterministic guardrail verification for agentic-architecture-guide.md and agentic-architecture-manifesto.md."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def check_tables_and_mermaid(text: str, lines: list[str], label: str) -> list[st
 
 def main() -> int:
     root = Path(__file__).resolve().parents[4]
-    guide_path = root / "index.md"
+    guide_path = root / "agentic-architecture-guide.md"
     manifesto_path = root / "agentic-architecture-manifesto.md"
 
     guide_text = guide_path.read_text(encoding="utf-8")
@@ -84,7 +84,7 @@ def main() -> int:
     errors: list[str] = []
 
     # 1. Legacy/forbidden strings
-    for label, text in [("index.md", guide_text), ("manifesto.md", manifesto_text)]:
+    for label, text in [("agentic-architecture-guide.md", guide_text), ("manifesto.md", manifesto_text)]:
         for term in FORBIDDEN_LEGACY:
             if term.lower() in text.lower():
                 errors.append(f"[{label}] Forbidden legacy string found: '{term}'")
@@ -92,7 +92,7 @@ def main() -> int:
     # 2. Architectural runway allowed only in §1.4 footnote
     for i, line in enumerate(guide_lines, 1):
         if "architectural runway" in line.lower() and not line.startswith("[^baseline-note]:"):
-            errors.append(f"[index.md] 'architectural runway' outside §1.4 footnote at line {i}")
+            errors.append(f"[agentic-architecture-guide.md] 'architectural runway' outside §1.4 footnote at line {i}")
     if "architectural runway" in manifesto_text.lower():
         errors.append("[manifesto.md] 'architectural runway' must not appear in manifesto")
 
@@ -115,19 +115,19 @@ def main() -> int:
         for match in re.finditer(r"\bP[1-6]\b", line):
             tail = line[match.start() : match.start() + 45]
             if not handle_re.match(tail):
-                errors.append(f"[index.md] Non-canonical principle handle at line {i}: '{tail.strip()}'")
+                errors.append(f"[agentic-architecture-guide.md] Non-canonical principle handle at line {i}: '{tail.strip()}'")
 
     # 5. Valid §X.Y section cross-references
     existing_sections = {m.group(1) for l in guide_lines if (m := re.match(r"^###\s+\*\*(\d+\.\d+)\s+", l))}
     for match in re.finditer(r"§§?\s*(\d+\.\d+)(?:[–-](\d+\.\d+))?", guide_text):
         for grp in (match.group(1), match.group(2)):
             if grp and grp not in existing_sections:
-                errors.append(f"[index.md] Broken section cross-reference: §{grp}")
+                errors.append(f"[agentic-architecture-guide.md] Broken section cross-reference: §{grp}")
 
     # 6. Repeated inline bolds & tables/Mermaid
-    errors.extend(check_repeated_bolds(guide_lines, "index.md"))
+    errors.extend(check_repeated_bolds(guide_lines, "agentic-architecture-guide.md"))
     errors.extend(check_repeated_bolds(manifesto_lines, "manifesto.md"))
-    errors.extend(check_tables_and_mermaid(guide_text, guide_lines, "index.md"))
+    errors.extend(check_tables_and_mermaid(guide_text, guide_lines, "agentic-architecture-guide.md"))
 
     # 7. Sentence-level overlap warning inside manifesto
     sents = []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic guardrail verification for index.de.md and agentic-architecture-manifesto.de.md."""
+"""Deterministic guardrail verification for agentic-architecture-guide.de.md and agentic-architecture-manifesto.de.md."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def check_tables_and_mermaid(text: str, lines: list[str], label: str) -> list[st
 
 def main() -> int:
     root = Path(__file__).resolve().parents[4]
-    guide_path = root / "index.de.md"
+    guide_path = root / "agentic-architecture-guide.de.md"
     manifesto_path = root / "agentic-architecture-manifesto.de.md"
 
     de_text = guide_path.read_text(encoding="utf-8")
@@ -81,12 +81,12 @@ def main() -> int:
     errors: list[str] = []
 
     # 1. No untranslated section headings or legacy English terms
-    for label, text in [("index.de.md", de_text), ("manifesto.de.md", m_text)]:
+    for label, text in [("agentic-architecture-guide.de.md", de_text), ("manifesto.de.md", m_text)]:
         for marker in UNTRANSLATED_MARKERS:
             if marker in text:
                 errors.append(f"[{label}] Untranslated or legacy marker found: '{marker}'")
 
-    # 2. Exact 1:1 German pillar parity between index.de.md §1.4 and manifesto
+    # 2. Exact 1:1 German pillar parity between agentic-architecture-guide.de.md §1.4 and manifesto
     pillar_section = de_text.split("#### **Die acht konzeptionellen Pfeiler (Was)**")[1]
     g_pillars = re.findall(r"^> \d+\.\s+\*\*([^*]+):\*\*", pillar_section, re.M)[:8]
     m_pillars = re.findall(r"^\* \*\*([^*]+):\*\*", m_text.split("### **Wie wir arbeiten**")[0], re.M)
@@ -105,25 +105,25 @@ def main() -> int:
         for match in re.finditer(r"\bP[1-6]\b", line):
             tail = line[match.start() : match.start() + 50]
             if not handle_re.match(tail):
-                errors.append(f"[index.de.md] Non-canonical German principle handle at line {i}: '{tail.strip()}'")
+                errors.append(f"[agentic-architecture-guide.de.md] Non-canonical German principle handle at line {i}: '{tail.strip()}'")
 
-    # 4. Valid §X.Y cross-references
+    # 5. Valid §X.Y cross-references
     existing_sections = {m.group(1) for l in de_lines if (m := re.match(r"^###\s+\*\*(\d+\.\d+)\s+", l))}
     for match in re.finditer(r"§§?\s*(\d+\.\d+)(?:[–-](\d+\.\d+))?", de_text):
         for grp in (match.group(1), match.group(2)):
             if grp and grp not in existing_sections:
-                errors.append(f"[index.de.md] Broken section cross-reference: §{grp}")
+                errors.append(f"[agentic-architecture-guide.de.md] Broken section cross-reference: §{grp}")
 
-    # 5. Alphabetical order of Appendix A Glossary
+    # 6. Alphabetical order of Appendix A Glossary
     gloss_block = de_text.split("# **Anhang A:")[1].split("# **Anhang B:")[0]
     gloss_terms = re.findall(r"^> \* \*\*([^*]+):\*\*", gloss_block, re.M)
     if gloss_terms != sorted(gloss_terms, key=lambda s: s.lower()):
-        errors.append(f"[index.de.md] Appendix A glossary is not sorted alphabetically: {gloss_terms}")
+        errors.append(f"[agentic-architecture-guide.de.md] Appendix A glossary is not sorted alphabetically: {gloss_terms}")
 
-    # 6. Repeated inline bolds & tables/Mermaid
-    errors.extend(check_repeated_bolds(de_lines, "index.de.md"))
+    # 7. Repeated inline bolds & tables/Mermaid
+    errors.extend(check_repeated_bolds(de_lines, "agentic-architecture-guide.de.md"))
     errors.extend(check_repeated_bolds(m_lines, "manifesto.de.md"))
-    errors.extend(check_tables_and_mermaid(de_text, de_lines, "index.de.md"))
+    errors.extend(check_tables_and_mermaid(de_text, de_lines, "agentic-architecture-guide.de.md"))
 
     # 7. Sentence-level overlap inside German manifesto
     sents = []

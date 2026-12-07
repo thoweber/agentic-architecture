@@ -2,14 +2,14 @@
 name: agentic-architecture-author
 description: >-
   Use this skill when authoring, editing, expanding, or reviewing the English prose
-  of the Agentic Architecture guide (index.md) or manifesto (agentic-architecture-manifesto.md).
+  of the Agentic Architecture guide (agentic-architecture-guide.md) or manifesto (agentic-architecture-manifesto.md).
   Enforces conceptual consistency, canonical homes to prevent repetition, principle/pillar alignment,
   and deterministic verification checks.
 ---
 
 # Agentic Architecture Authoring Skill
 
-Follow this workflow whenever modifying [index.md](../../../index.md) or [agentic-architecture-manifesto.md](../../../agentic-architecture-manifesto.md).
+Follow this workflow whenever modifying [agentic-architecture-guide.md](../../../agentic-architecture-guide.md) or [agentic-architecture-manifesto.md](../../../agentic-architecture-manifesto.md).
 
 ## 1. Load Reference Invariants
 Before drafting, read [style-and-model.md](./references/style-and-model.md) to verify the canonical principle handles (`P1`–`P6`), eight pillar titles, canonical concept homes, and technical accuracy standards.
@@ -32,7 +32,7 @@ Before drafting, read [style-and-model.md](./references/style-and-model.md) to v
 
 ## 4. Synchronize Related Artifacts
 - **Manifesto sync:** If your changes alter the scope, quality attributes, eight pillar titles, or core operating dynamics, update [agentic-architecture-manifesto.md](../../../agentic-architecture-manifesto.md) so it maintains 1:1 pillar-title and conceptual parity with §1.4.
-- **Localization cue:** Note any updated sections so the German editions (`index.de.md`, `agentic-architecture-manifesto.de.md`) can be updated using the `agentic-architecture-de-translator` skill.
+- **Localization cue:** Note any updated sections so the German editions (`agentic-architecture-guide.de.md`, `agentic-architecture-manifesto.de.md`) can be updated using the `agentic-architecture-de-translator` skill.
 
 ## 5. Validate Deterministically
 Run the verification script from the repository root and resolve every reported issue before finishing:
