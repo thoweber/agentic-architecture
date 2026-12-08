@@ -97,8 +97,8 @@ def main() -> int:
         errors.append("[manifesto.md] 'architectural runway' must not appear in manifesto")
 
     # 3. Exact 1:1 pillar parity between guide §1.4 and manifesto
-    pillar_section = guide_text.split("#### **The Eight Conceptual Pillars (What)**")[1]
-    g_pillars = re.findall(r"^> \d+\.\s+\*\*([^*]+):\*\*", pillar_section, re.M)[:8]
+    pillar_section = guide_text.split("#### **Eight Conceptual Pillars (What)**")[1]
+    g_pillars = re.findall(r"^(?:>\s*)?\d+\.\s+\*\*([^*]+):\*\*", pillar_section, re.M)[:8]
     m_pillars = re.findall(r"^\* \*\*([^*]+):\*\*", manifesto_text.split("### **How We Operate**")[0], re.M)
     if len(g_pillars) != 8 or g_pillars != m_pillars:
         errors.append(f"Pillar parity mismatch: guide={g_pillars} vs manifesto={m_pillars}")

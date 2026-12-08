@@ -12,35 +12,25 @@ Day-to-day execution balances *probabilistic guidance* (living architecture view
 
 ---
 
-# **Chapter 1: Why Software Architecture Is More Important than Ever in the Agentic Age**
+# **Chapter 1: Preserving Coherence When Code Becomes Cheap**
 
-### **1.1 The Industry Shift: From Continuous Delivery to Agentic Speed**
+### **1.1 The Bottleneck Shift: From Writing Syntax to System Coherence**
 
-Modern software engineering builds on Continuous Architecture, agile delivery, and DevOps. Autonomous coding agents now introduce the next inflection point: implementation cycles that once took weeks compress into minutes, shifting the primary engineering bottleneck from writing syntax to preserving system-wide coherence and shared human understanding.
+Building on Continuous Architecture, agile delivery, and DevOps, autonomous coding agents compress weeks into minutes, shifting the bottleneck from syntax to system coherence and human understanding.
 
-The core mandate of software delivery has not changed. Stakeholders still expect early, continuous business value on always-connected systems, and software still fails when critical quality attributes are neglected. What has changed is the volume, speed, and probabilistic nature of code production. When implementation was exclusively human-paced, informal team habits and tacit knowledge could temporarily absorb missing boundaries. Under agent-accelerated delivery, unguided code generation multiplies structural drift faster than manual inspection can contain it.
+Stakeholders still expect continuous value on always-connected systems, and neglecting quality attributes still breaks software. Rapid, voluminous, probabilistic code multiplies structural drift faster than tacit habits or manual inspection can contain.
 
-This shift is not an argument for optimizing codebases solely for machines. Without clear boundaries and accurate context, engineers quickly drown in oversized diffs, brittle abstractions, and relentless context switching. Sound architecture restores cognitive breathing room—absorbing routine structural verification so human engineers can focus on problem framing, domain modeling, and high-leverage design tradeoffs.
+Sound architecture serves humans, not machines: clear boundaries and accurate context absorb routine verification, sparing engineers oversized diffs, brittle abstractions, and context switching so they focus on problem framing, domain modeling, and tradeoffs.
 
-### **1.2 Defining Software Architecture in an Agentic Context**
+### **1.2 Dual Scopes, Core Capabilities, and Realized Architecture**
 
-In an agentic environment, software architecture retains its enduring purpose: enabling the early and continuous delivery of business value while ensuring the system satisfies critical quality attributes—including **evolvability (modifiability)**, security, scalability, performance, and resilience.
+Architecture still delivers early, continuous business value satisfying critical quality attributes: **evolvability (modifiability)**, security, scalability, performance, and resilience.
 
-Clarity requires separating two distinct meanings of "agentic" that often blur in practice:
+Separate two blurred "agentic" meanings: **agentic delivery** (Chapters 1–8 focus), where autonomous coding, testing, and review agents plan, generate, verify, and maintain lifecycle software; and **agentic systems** (Chapter 9 consolidates patterns), production products embedding foundation models and autonomous runtime agents running live-state reasoning and tool-calling loops.
 
-> * **Agentic delivery:** Using autonomous coding, testing, and review agents during the software engineering lifecycle to plan, generate, verify, and maintain systems. Chapters 1 through 8 focus primarily on practicing architecture under agentic delivery.
-> * **Agentic systems:** Designing production software products that embed foundation models and autonomous runtime agents executing reasoning and tool-calling loops on live state. Chapter 9 consolidates the dedicated architectural patterns required for runtime agentic systems.
+Both share architecture as a core engineering discipline and skill with six foundational capabilities: **design** shapes technical structures and sociotechnical human-agent workflows; **technical leadership** sets direction, elevating engineering judgment across influence spheres; **stakeholder focus** turns ambiguous business goals into constraints, surfaces risks early, aligning stakeholders; **system-wide thinking** reasons across boundaries and flows, not isolated modules; **lifecycle involvement** spans discovery, build, test, deployment, operation, and decommissioning; and **balancing tradeoffs** compromises cost, speed, and quality attributes amid competing forces without one right answer.
 
-Across both scopes, architecture functions as a core engineering discipline and shared skill rather than solely a formal job title. Whether practiced by a dedicated architect or an engineer on a product team, effective architectural work rests on six foundational capabilities:
-
-> * **Design:** Shaping both technical structures and the socio-technical workflows through which humans and agents build them.
-> * **Technical leadership:** Setting clear technical direction and elevating engineering judgment across spheres of influence.
-> * **Stakeholder focus:** Translating ambiguous business goals into explicit constraints, surfacing risks early, and aligning diverse stakeholders.
-> * **System-wide thinking:** Reasoning across component boundaries and end-to-end execution flows rather than optimizing modules in isolation.
-> * **Lifecycle involvement:** Engaging across the full lifespan of a system—from initial discovery through build, test, deployment, operation, and decommissioning.
-> * **Balancing tradeoffs:** Navigating competing forces where no single right answer exists, making conscious compromises across cost, speed, and quality attributes.
-
-What evolves in the agentic age is the medium through which those capabilities operate. Traditional architecture balanced six interrelated elements; when coding agents modify implementation continuously, static up-front artifacts lose accuracy almost immediately and must evolve into living, version-controlled equivalents that continuously shape the **realized architecture** running in production:
+The agentic age evolves this medium beyond six balanced, interrelated traditional elements: continuous agent code changes quickly invalidate static upfront artifacts, requiring living, version-controlled equivalents continuously shaping production's **realized architecture**:
 
 | Traditional Architectural Element | Realization in Agentic Architecture |
 |---|---|
@@ -51,52 +41,53 @@ What evolves in the agentic age is the medium through which those capabilities o
 | **Blueprints** | Living textual architecture descriptions and structural views updated in lockstep with code |
 | **Executable code** | The realized architecture in production, continuously verified by deterministic guardrails |
 
-### **1.3 Current Challenges in Architecture Practice**
+### **1.3 Failure Modes at Agentic Velocity: Drift, Review Fatigue, and Friction**
 
-Agentic coding does not invent architectural failure modes from scratch; it amplifies existing weaknesses while introducing new forms of structural risk:
+Agentic coding amplifies without inventing failure modes, adding structural risks: agents rapidly pick dependencies, couple modules, and alter data flows; unbounded transient prompt sessions make implicit, consequential architectural decisions that stay unreviewed, undocumented, and invisible to the wider organization.
 
-> * **"Vibe architecting" and implicit decisions:** Coding agents select dependencies, introduce cross-module coupling, and alter data flows in seconds. Without explicit boundaries, consequential architectural decisions happen implicitly inside transient prompt sessions—unreviewed, undocumented, and invisible to the wider organization.
-> * **Accelerated technical debt and context decay:** Agents excel at local optimization. Given vague domain boundaries, an agent will duplicate business logic, bypass clean interfaces, or over-engineer abstractions to satisfy a local prompt, eroding system-wide **conceptual integrity** rapidly. Simultaneously, stale architectural documents degrade both human onboarding and agent reasoning by feeding contradictory assumptions into context windows.
-> * **Human review bottlenecks:** Line-by-line code inspection and periodic architecture review boards cannot keep pace with parallel streams of generated changes. Inspecting every raw diff manually stalls delivery; rubber-stamping large diffs out of fatigue lets subtle defects and security exposures slip straight into production.
-> * **Ivory-tower gatekeeping and technology fixation:** Organizational friction persists whenever governance operates at a distance from delivery. Over-focusing on technology choices detached from business context—or enforcing low-signal approval ceremonies that add delay without improving review quality or reducing real risk—invites teams and their agents to route around architecture altogether.
+Agents excel at local optimization; under vague domain boundaries, they satisfy local prompts by duplicating logic, bypassing clean interfaces, or overengineering abstractions, rapidly eroding system-wide **conceptual integrity**. Stale architectural documents degrade human onboarding and agent reasoning via contradictory context assumptions.
 
-### **1.4 Introducing the Agentic Architecture Concept**
+Line-by-line inspection and review boards cannot keep pace with parallel generated changes; manually inspecting every raw diff stalls software delivery, while fatigued large-diff rubber-stamping leaks subtle defects and security exposures into production.
 
-Agentic Architecture is a conceptual framework and mental model—deliberately decoupled from specific foundation models, agent harnesses, or verification libraries. Just as Continuous Architecture bridged unguided emergent design and multi-year enterprise blueprints, Agentic Architecture bridges unguided "vibe coding" and rigid, specification-heavy waterfalls. Agentic Architecture prescribes no delivery method—it works with Scrum, Kanban, SAFe, or none of them. It does assume a set of enabling practices: everything in version control, continuous integration with automated verification, and frequent, small releases. Where these are missing, establishing them is the first architectural step.
+Organizational friction persists whenever governance operates at a distance from delivery: business-detached technology fixation and low-signal approval ceremonies add delay without improving review quality or reducing real risk, driving teams and agents around architecture.
 
-At the core of the framework is **living context**: a concise textual architecture description, explicit domain glossaries and contracts, an active log of ADRs, and a **technical debt registry** stored in version control alongside the code. Teams use AI to keep these artifacts synchronized within the same change sets as implementation edits, giving humans and coding agents a shared, trustworthy source of truth.
+### **1.4 The Framework: Living Context, Baselines, and Three Layers**
 
-To help teams adopt this discipline without friction, the architect provides an **adaptable agentic baseline**: a lean, repository-resident starter set that enables a team to work safely and productively with coding agents from day one—agent instruction files, coding and architecture conventions, templates and scaffolding, default guardrail configurations, and quality attribute defaults.[^baseline-note] Provided as a service, the baseline is owned and tailored by each delivery team within its **bounded contexts**, evolving continuously as local improvements flow back into the shared kit.
+Agentic Architecture is a conceptual framework decoupled from foundation models, agent harnesses, or verification libraries. Bridging "vibe coding" and rigid waterfalls (like Continuous Architecture bridged emergent design and multi-year blueprints), it fits Scrum, Kanban, SAFe, or no method—establishing version control, CI verification, and frequent small releases first.
 
-[^baseline-note]: Comparable in spirit to SAFe's *architectural runway* or platform engineering's *golden paths*, an adaptable agentic baseline differs in ownership and medium: it lives inside the team's repository as agent-consumable context and executable guardrail presets that the delivery team directly tailors and evolves.
+**Living context** sits in version control: concise architecture descriptions, domain glossaries, contracts, active ADRs, and a **technical debt registry**, AI-synchronized inside code change sets as shared truth for humans and agents.
 
-The framework connects intent to execution across three layers: **Principles** (*why*), **Pillars** (*what*), and **Focus Areas** (*where*).
+Architects provide an **adaptable agentic baseline** as a service: a repository starter kit (agent instructions, conventions, templates, scaffolding, guardrail configs, quality defaults)[^baseline-note] that teams own and tailor in **bounded contexts**, feeding improvements back.
 
-#### **The Six Principles of Agentic Architecture (Why)**
+[^baseline-note]: Unlike SAFe's *architectural runway* or platform engineering's *golden paths*, it lives inside each repository as team-tailored agent context and executable guardrail presets.
 
-Adapting the six principles of Continuous Architecture establishes the underlying beliefs and tradeoffs governing AI-assisted engineering:
+Three layers link intent to execution: **Principles** (*why*), **Pillars** (*what*), and **Focus Areas** (*where*).
 
-> 1. **P1 – Living Architecture:** Shared understanding is only valuable while it matches the realized architecture—so architectural context must evolve continuously alongside code, and structural debt must stay visible. *(Adapted from Principle 1: Architect products.)*
-> 2. **P2 – Quality Attributes First:** Because agents accelerate functional implementation dramatically, architectural judgment centers on cross-cutting quality attributes and explicit boundaries rather than routine syntax. *(Adapted from Principle 2: Focus on quality attributes.)*
-> 3. **P3 – Just-in-Time Decisions:** Make reversible decisions fast and irreversible ones just in time—with AI as a sparring partner right before committing to one-way doors. *(Adapted from Principle 3: Delay design decisions until necessary.)*
-> 4. **P4 – Power of Small:** Small, loosely coupled bounded contexts—paired with small tasks and small changes—contain blast radius, focus agent context, and preserve human comprehension. *(Adapted from Principle 4: Leverage the "power of small.")*
-> 5. **P5 – Full Agentic Lifecycle:** Architectural responsibility spans the entire lifecycle—how humans and agents plan, generate, verify, deploy, operate, and feed production evidence back into design. *(Adapted from Principle 5: Architect for build, test, deploy, and operate.)*
-> 6. **P6 – Teams Mirror Domains:** Socio-technical delivery teams and their agent workflows align with domain boundaries so cohesive contexts evolve without cross-team coordination bottlenecks. *(Adapted from Principle 6: Model teams after system design.)*
+#### **Six Principles (Why)**
 
-#### **The Eight Conceptual Pillars (What)**
+Adapted from Continuous Architecture:
 
-Eight tool-agnostic, observable practices translate the principles into daily engineering execution:
+1. **P1 – Living Architecture:** Context evolves continuously with code to stay accurate, keeping structural debt visible.
+2. **P2 – Quality Attributes First:** As agents accelerate syntax, judgment centers on quality attributes and explicit boundaries.
+3. **P3 – Just-in-Time Decisions:** Decide reversible choices fast; make irreversible ones just in time with AI sparring.
+4. **P4 – Power of Small:** Small bounded contexts, tasks, and changes limit blast radius, focus context, and preserve comprehension.
+5. **P5 – Full Agentic Lifecycle:** Accountability spans planning, generating, verifying, deploying, operating, and production telemetry feedback.
+6. **P6 – Teams Mirror Domains:** Teams and agent workflows mirror domain boundaries, avoiding coordination bottlenecks.
 
-> 1. **Evolve architecture alongside code:** Keep the textual architecture description and ADRs in the repository and update them in the same change as the code.
-> 2. **Support teams and agents with right-sized planning:** Align on affected boundaries, contracts, and quality constraints just in time before generating non-trivial changes, without heavy up-front ceremony.
-> 3. **Provide an adaptable agentic baseline:** Establish and evolve a team-owned adaptable agentic baseline inside every bounded context so coding agents start with sound conventions and guardrail defaults.
-> 4. **Enforce boundaries with automated guardrails:** Express dependency rules, contracts, and **fitness functions** as deterministic checks that run on every change, catch violations immediately, and let agents self-correct before review. Start with a few high-value checks and grow them by promoting stable guidance into guardrails.
-> 5. **Run AI sparring on irreversible decisions:** Before every one-way-door decision, use AI to challenge assumptions, uncover hidden coupling, and evaluate tradeoffs, recording the outcome in a human-owned ADR.
-> 6. **Use AI to keep documentation and debt current:** Offload routine updates of textual architecture descriptions, ADRs, and the technical debt registry to AI—verified through the same review pipeline as code.
-> 7. **Anchor autonomy in inner agent reviews and feedback loops:** Run deterministic checks and internal agent-to-agent review loops before notifying human reviewers, and close the loop with production telemetry.
-> 8. **Design well-fenced boundaries for teams and agents:** Partition software and team ownership around crisp bounded contexts and explicit domain contracts so human engineers and parallel coding agents operate within clear cognitive and context boundaries.
+#### **Eight Conceptual Pillars (What)**
 
-#### **Mapping Principles to Pillars and Essential Activities**
+Eight tool-agnostic practices drive daily engineering:
+
+1. **Evolve architecture alongside code:** Update repository architecture descriptions and ADRs in code changes.
+2. **Support teams and agents with right-sized planning:** Align on boundaries, contracts, and quality constraints just in time without heavy ceremony.
+3. **Provide an adaptable agentic baseline:** Maintain a team-owned baseline per bounded context for conventions and guardrails.
+4. **Enforce boundaries with automated guardrails:** Run dependency rules, contracts, and **fitness functions** per change so agents self-correct; start small, promoting stable guidance.
+5. **Run AI sparring on irreversible decisions:** Before one-way doors, challenge assumptions, coupling, and tradeoffs with AI; record human-owned ADRs.
+6. **Use AI to keep documentation and debt current:** Offload routine architecture, ADR, and debt updates to AI via code review.
+7. **Anchor autonomy in inner agent reviews and feedback loops:** Run deterministic checks and agent-to-agent reviews before humans, closing loops with telemetry.
+8. **Design well-fenced boundaries for teams and agents:** Partition software and ownership by bounded contexts and contracts, bounding human and parallel-agent context.
+
+#### **Mapping Principles to Pillars and Activities**
 
 | Principle (*Why*) | Supporting Pillar(s) (*What*) | Essential Activity in Chapter 2 |
 |---|---|---|
@@ -107,114 +98,92 @@ Eight tool-agnostic, observable practices translate the principles into daily en
 | **P5 – Full Agentic Lifecycle** | ④ Enforce boundaries with automated guardrails<br>⑦ Anchor autonomy in inner agent reviews and feedback loops | §2.6 Feedback Loops, Inner Reviews & Guardrails |
 | **P6 – Teams Mirror Domains** | ⑧ Design well-fenced boundaries for teams and agents | §2.4 Socio-Technical Boundaries & Brownfield Fencing |
 
-#### **The Four Focus Areas (Where)**
+#### **Four Focus Areas (Where)**
 
-Chapters 3 through 9 apply these principles and pillars across four architectural focus areas:
+* **Domain-owned data and shared semantics** (Ch. 3)
+* **Cross-cutting quality attributes**—evolvability, security, scalability, performance, resilience (Ch. 4–7; evolvability across seams)
+* **Architecture-led technology adoption** (Ch. 8)
+* **Architecting agentic systems**—governing autonomous runtime agents (Ch. 9)
 
-> * **Domain-owned data and shared semantics** (Chapter 3)
-> * **Cross-cutting quality attributes**—evolvability, security, scalability, performance, and resilience (Chapters 4–7, with evolvability woven across structural seams)
-> * **Architecture-led technology adoption** (Chapter 8)
-> * **Architecting agentic systems**—governing autonomous runtime agents inside the product (Chapter 9)
+### **1.5 Federated Stewardship, Guardrails, and Earned Autonomy**
 
-### **1.5 Governance and Operating Dynamics**
+Separating system-wide stewardship from domain execution avoids centralized bottlenecks, uncoordinated fragmentation. "The architect"—role, not job title—means a senior engineer alongside delivery (single teams), or dedicated architects, small architecture team, or community of practice (larger organizations). Organizations explicitly assign conceptual-integrity accountability—never assumed; everyone else practices architecture within domain boundaries. Growth federates it: domain/team-level architects own bounded contexts; a lean cross-cutting role stewards shared agentic baselines, cross-domain contracts, system-wide quality attributes. Across scales, architects own the architectural process, define concise overarching guidelines, operating as **servant leaders**/**architect-as-a-service**—not a mandatory approval queue.
 
-Agentic Architecture avoids both centralized bottlenecks and uncoordinated fragmentation by separating system-wide stewardship from day-to-day domain execution.
+Three operating dynamics govern daily human/autonomous-agent collaboration:
 
-"The architect" denotes a role, not a job title. In a single team it may be held by a senior engineer alongside delivery work; in larger organizations by dedicated architects, a small architecture team, or a community of practice. What matters is that accountability for system-wide conceptual integrity is explicitly assigned—never assumed—and that everyone else practices architecture within their boundaries. As organizations grow, the role scales by federation: domain or team-level architects own their bounded contexts, while a lean cross-cutting role stewards the shared adaptable agentic baseline, cross-domain contracts, and system-wide quality attributes. Across every scale, the architect owns the architectural process, defines concise overarching guidelines, and operates as a **servant leader** and **architect-as-a-service** rather than a mandatory approval queue.
+* Humans/agents read/interpret **probabilistic guidance** (living architecture, ADRs, agent instructions/conventions, just-in-time plans, **ubiquitous language** glossaries), shaping work—yet may ignore/misread it. **Deterministic guardrails** (fitness functions, architecture/dependency/contract tests, schema validation, security/license scans, quality gates) execute, block, consistently deciding what ships. Many dual-role artifacts—interface contracts, versioned schemas, typed domain models (e.g., OpenAPI contracts guiding code/driving contract tests)—do both; mature teams promote stable guidance into guardrails whenever checkable/impactful.
+* Human attention is agentic delivery's scarcest resource. Guardrails/internal agent review loops (§2.6) refine changes to human-judgment questions, concisely summarizing intent, affected decisions, risk, open questions. Review depth depends on reversibility (`P3 – Just-in-Time Decisions`), blast radius, verification maturity: low-risk changes in well-tested domains may merge on green checks; **one-way doors** (access policy, public contracts, migrations, irreversible actions) warrant deliberate, possibly multi-person review. Promoting guidance to deterministic guardrails directly raises verification maturity, expanding **earned autonomy**—evidence-earned, never default, reconsidered with maturity/incidents—cutting no-signal ceremony.
 
-Three operating dynamics govern daily collaboration between humans and autonomous agents:
-
-> * **Probabilistic guidance paired with deterministic guardrails:** **Probabilistic guidance** is *read and interpreted*—by agents and humans—and shapes *how* work is approached. It can be ignored or misread. **Deterministic guardrails** are *executed and block*: they decide *what* may ship, with the same result every time. Many artifacts play both roles: an OpenAPI contract guides an agent's implementation and drives the contract test that rejects a violation. Mature teams deliberately **promote** important guidance into guardrails once it stabilizes (*"if it matters and can be checked, make it a check"*):
->   * *Guidance:* living textual architecture, ADRs, agent instruction files and conventions, just-in-time plans, and the **ubiquitous language** glossary.
->   * *Guardrails:* fitness functions, architecture and dependency tests, contract tests, schema validation, security and license scans, and pipeline quality gates.
->   * *Dual-role artifacts:* interface contracts, versioned schemas, and typed domain models.
-> * **High-signal human review, earned autonomy:** Human attention is the scarcest resource in agentic delivery. Deterministic guardrails and internal agent review loops (§2.6) prepare every change until only questions that need human judgment remain—arriving with a concise summary of intent, affected decisions, risk, and open questions. How much human review a change still needs is a deliberate "it depends," driven by three factors: **reversibility** (`P3 – Just-in-Time Decisions`), **blast radius**, and the **verification maturity** of the codebase. Low-risk changes in a well-tested domain may merge on green alone; **one-way doors**—identity and access policy, public contracts, schema migrations, irreversible actions—warrant deliberate, possibly multi-person review. Promoting more guidance into deterministic guardrails raises verification maturity directly, expanding **earned autonomy**. Autonomy is earned through evidence, not granted by default, and it is reconsidered as test maturity grows or incidents reveal gaps. Ceremony that adds no signal is removed.
 >
 >   | Review Factor | Low → Light or No Human Review | High → Deep Human Review |
 >   |---|---|---|
 >   | Reversibility (`P3 – Just-in-Time Decisions`) | **Two-way door** (easy to revert or refactor) | One-way door (costly or irreversible commitment) |
 >   | Blast radius | Contained inside a single bounded context | Cross-domain, external contract, or security-sensitive |
 >   | Verification maturity | Strong fitness functions, contract checks, and tests | Thin, legacy, or untrusted automated coverage |
->
-> * **Clean boundaries over micromanagement:** Architects act as boundary designers rather than implementation micromanagers. Crisp bounded contexts, explicit contracts, and measurable quality thresholds give teams and coding agents wide latitude inside a domain while protecting the broader system from unintended coupling.
+
+* Architects design boundaries, never micromanaging implementation; crisp bounded contexts, explicit contracts, measurable thresholds give teams/agents wide internal latitude, preventing unintended coupling.
 
 ---
 
-# **Chapter 2: Agentic Architecture in Practice: Essential Activities**
+# **Chapter 2: Daily Practice: Living Context, Decisions, and Feedback Loops**
 
-### **2.1 Practicing the Architect Role and Maintaining Living Artifacts**
+### **2.1 Architect-as-a-Service and Progressive-Disclosure Living Context**
 
-To counter the context decay and ivory-tower friction identified in §1.3, day-to-day architectural work focuses on enabling delivery teams and keeping shared context synchronized with the realized architecture (`P1 – Living Architecture`).
+To prevent context decay and ivory-tower friction (§1.3), architects enable teams and synchronize context with realized architecture (`P1 – Living Architecture`). Architect-as-a-service (§1.5) evolves the adaptable agentic baseline from feedback, stewards cross-domain contracts and invariants, facilitates one-way-door tradeoffs, and coaches engineers.
 
-In daily practice, the architect-as-a-service role (§1.5) centers on four hands-on responsibilities: curating and evolving the shared adaptable agentic baseline from team feedback, stewarding cross-domain contracts and system-wide invariants, facilitating structured tradeoff discussions on one-way-door decisions, and coaching engineers so architectural judgment grows inside every delivery team.
+Living context replaces up-front blueprints with tool-agnostic repository artifacts (Appendix B): system context and structural views, ADR log, domain glossary, and baseline agent instructions. Two disciplines scale them:
 
-Living context replaces heavy up-front blueprints with a lean set of repository-resident artifacts (illustrated concretely in Appendix B while kept tool-agnostic here): a system context view, key structural views, an ADR log, a domain glossary, and the agent instructions and conventions of the team's baseline. Keeping these artifacts effective as a codebase grows requires two disciplines:
+* **Progressive disclosure via hierarchical context:** Loading everything degrades reasoning, inflates latency, and wastes tokens despite large windows. Root maps bounded contexts, invariants, and pointers; domains hold ubiquitous language, owned contracts, and rules; indexes load ADRs and debt on demand.
+* **Reviewing AI-maintained docs like code:** Offload view and ADR updates to AI with code edits. Because errors cause context poisoning (§4.2), doc diffs pass the same automated checks and review funnel (§2.6) as code.
 
-> * **Progressive disclosure through hierarchical context:** Even with large model context windows, loading every architectural document and historical record into every agent session degrades reasoning accuracy, inflates latency, and wastes tokens. Teams structure living context hierarchically: a concise system-wide overview at the repository root maps bounded contexts, global invariants, and pointers; domain-scoped context inside each bounded context captures local ubiquitous language, owned contracts, and local rules; and historical ADRs or debt entries are indexed concisely so humans and agents load full records on demand only when touching an affected boundary.
-> * **Reviewing AI-maintained documentation like code:** Teams offload routine documentation upkeep to AI so living views and ADRs are updated in the same change set as code edits. Because an inaccurate AI documentation update silently misleads every subsequent agent session—a self-inflicted form of context poisoning (§4.2)—documentation diffs travel through the exact same automated checks and review funnel (§2.6) as application code.
+### **2.2 Two-Way Doors, AI Sparring, and Human-Owned ADRs**
 
-### **2.2 Driving Architectural Decisions with AI**
+Counter "vibe architecting" (§1.3) by treating explicit quality-attribute tradeoffs as the primary unit under `P3 – Just-in-Time Decisions`:
 
-To counter the implicit "vibe architecting" decisions described in §1.3, teams treat explicit architectural decisions—conscious assertions about tradeoffs across competing quality attributes—as their primary unit of architectural work.
+* **Two-way vs. one-way doors:** Since agents make local code cheap, decide reversible choices (internal classes, helpers, bounded-context refactors) fast. Irreversible doors (domain data models, public API/event contracts, persistence, security/trust boundaries) trigger just-in-time planning, AI sparring, and an ADR.
+* **AI sparring and accountability:** Spar with AI to explore options, expose coupling, challenge assumptions, and stress-test quality attributes. ADRs record context, constraints, options, tradeoffs, quality impacts, human owner, and timestamp. AI drafts and cross-links ADRs from plans or diffs; human sign-off preserves accountability.
+* **Continuous flow:** Manage decisions alongside delivery instead of batching for review boards; AI flags changes conflicting with active ADRs.
 
-Applying `P3 – Just-in-Time Decisions`, practitioners distinguish fast, reversible choices from consequential commitments:
+### **2.3 Measurable Quality Scenarios, FinOps, and Adaptable Baselines**
 
-> * **Two-way vs. one-way doors:** Because coding agents make local code generation and refactoring inexpensive, reversible two-way doors (internal class structures, local helpers, localized refactors within a bounded context) are decided rapidly and revised as teams learn, without bureaucratic overhead. Irreversible or high-cost one-way doors—domain data models, public API and event contracts, persistence technologies, cross-cutting security and trust boundaries—trigger deliberate just-in-time planning, AI decision sparring, and a recorded ADR right before commitment.
-> * **AI sparring and human accountability:** Before locking in a one-way door, engineers use AI as a critical sparring partner to explore alternative designs, surface hidden coupling, challenge assumptions, and stress-test options against driving quality attributes. Significant choices are captured in concise ADRs recording context, constraints, options considered, tradeoffs accepted, quality attribute impacts, human owner, and timestamp. AI drafts and cross-links candidate ADRs from planning sessions or diffs, while explicit human sign-off preserves clear engineering accountability.
-> * **Continuous flow over low-signal batching:** Rather than queuing decisions for periodic review-board ceremonies that add delay without context, teams manage architectural decisions as a continuous, visible flow alongside feature delivery—using AI to flag whenever a proposed code change conflicts with an active ADR.
+Teams counter vague requirements inviting agent shortcuts (§1.3) with concrete constraints (`P2 – Quality Attributes First`). Beyond security, scalability, performance, and resilience (Chapters 4–7), Agentic Architecture elevates **cost / resource efficiency (FinOps)** and evolvability—linking fitness functions, Chapter 3 contract evolution, and Chapter 8 swappable adapters.
 
-### **2.3 Focusing on Quality Attributes and Adaptable Baselines**
+* **Measurable scenarios:** Define testable **quality attribute scenarios**—**stimulus** (event), **response** (behavior), **measurement** (quantifiable threshold, including FinOps CI/token or unit cost ceilings)—prioritizing scenarios via utility trees.
+* **Tradeoff-aware tactics:** Satisfy scenarios using **architectural tactics** (mechanisms controlling responses) while weighing cross-attribute tradeoffs like encryption or synchronous validation against latency and cost.
+* **Baseline encoding:** Encode scenarios and tactics into the adaptable agentic baseline (§1.4) so agents automatically apply timeouts, security defaults, and resource budgets, while bounded contexts own domain contracts (§2.4).
 
-To counter vague, unactionable requirements that invite local agent shortcuts (§1.3), teams translate driving quality attributes into concrete constraints (`P2 – Quality Attributes First`).
+### **2.4 Bounded Contexts, Contract-First Branching, and Brownfield Fencing**
 
-Alongside operational runtime attributes—security, scalability, performance, and resilience—Agentic Architecture elevates evolvability (modifiability) and **cost / resource efficiency (FinOps)**. While Chapters 4 through 7 examine operational runtime attributes individually, evolvability is the unifying structural thread running through this chapter's fitness functions, Chapter 3's contract evolution, and Chapter 8's swappable technology adapters.
+Align software boundaries, teams, and agent scopes (`P4 – Power of Small`, `P6 – Teams Mirror Domains`) to counter coupling and context overload (§1.3). Small bounded contexts—owning code, data, contracts, and local context—double as team and agent boundaries, limiting error blast radius, sharpening agent reasoning, and fitting human memory.
 
-Teams operationalize quality attributes through three connected practices:
+Pair `P4 – Power of Small` with merge queues (§5.4):
 
-> * **Measurable quality attribute scenarios:** Practitioners express driving requirements as testable **quality attribute scenarios** defined by three elements: a **stimulus** (the event or condition arriving at the system), a **response** (the required observable behavior), and a **measurement** (the quantifiable threshold defining success—including FinOps ceilings on delivery-loop CI/token spend or runtime unit cost per transaction). Prioritizing the small set of architecturally significant scenarios—often structured via utility trees—keeps focus on tradeoffs that genuinely shape system boundaries.
-> * **Tradeoff-aware architectural tactics:** Teams satisfy prioritized scenarios using proven **architectural tactics**—targeted design mechanisms controlling a specific quality attribute response—while evaluating cross-attribute side effects explicitly, such as weighing stronger encryption or synchronous validation against latency and cost.
-> * **Encoding quality thresholds into the baseline:** Teams translate prioritized scenarios and chosen tactics directly into their adaptable agentic baseline (§1.4) so coding agents apply target timeouts, security defaults, and resource budgets automatically, while domain-specific interface contracts remain owned inside each bounded context (§2.4).
-
-### **2.4 Designing Socio-Technical Boundaries and Fencing Brownfield Systems**
-
-To counter cross-module coupling and context overload (§1.3), teams align software boundaries, team topologies, and agent execution scopes (`P4 – Power of Small`, `P6 – Teams Mirror Domains`).
-
-In agentic delivery, socio-technical team boundaries double as agent-context boundaries. Partitioning a system into small bounded contexts—each owning its internal code, data, domain contracts, and local context—yields three compounding benefits: it restricts the blast radius of probabilistic coding errors, keeps context small enough for high-accuracy agent reasoning, and keeps modules small enough to fit inside human working memory.
-
-Coordinating parallel coding agents across these boundaries relies on two socio-technical habits anchored in `P4 – Power of Small` (paired with merge-queue verification in §5.4):
-
-> * **Contract-first branching:** When a capability spans bounded contexts, teams agree and commit the shared interface or schema contract change—a cross-boundary door—*before* spawning parallel implementation agents on producer and consumer sides, preventing incompatible assumptions.
-> * **Deliberate work-in-progress (WIP) discipline:** Agentic speed shifts the delivery bottleneck to integration and human comprehension. Keeping tasks, diffs, and concurrent WIP small ensures parallel agent output never outpaces the team's ability to verify and understand what ships.
+* **Contract-first branching:** Commit shared interface or schema changes before spawning parallel producer and consumer agents, preventing incompatible assumptions.
+* **WIP discipline:** Speed shifts bottlenecks to integration and comprehension; small tasks, diffs, and work-in-progress keep output verifiable.
 
 #### **Brownfield Adoption: "Fence Before Unleashing"**
 
-Most enterprise teams do not begin in a clean greenfield repository; they introduce coding agents into legacy monoliths where undocumented coupling is pervasive and agents readily imitate surrounding anti-patterns. Teams modernize brownfield systems safely through a three-step incremental pattern:
+Legacy monoliths hide undocumented coupling that agents imitate; modernize in three steps:
 
-> 1. **AI as archaeologist (extract before changing):** Before refactoring structure, use AI to map actual code and data dependencies, surface tacit invariants into an initial textual architecture description, and generate characterization tests that lock down observable legacy behavior.
-> 2. **Ratchet guardrails ("stop the bleeding"):** Introduce deterministic architecture and dependency tests calibrated with an explicit allowlist of pre-existing legacy violations. The ratchet permits paying down old coupling incrementally while strictly blocking any *new* boundary violations from entering.
-> 3. **Fence before unleashing:** Carve out or wrap a target seam behind an explicit domain contract and local adaptable agentic baseline (an agentic Strangler Fig) before raising agent autonomy inside that seam—aligning directly with §1.5's earned autonomy model, where low legacy verification maturity demands tight human oversight until boundaries are fenced.
+1. **AI as archaeologist (extract before changing):** Map dependencies with AI, record tacit invariants in an architecture description, and generate characterization tests locking legacy behavior before refactoring.
+2. **Ratchet guardrails ("stop the bleeding"):** Add deterministic architecture and dependency tests allowlisting legacy violations, reducing coupling while blocking *new* ones.
+3. **Fence before unleashing:** Wrap seams behind a domain contract and adaptable agentic baseline (Strangler Fig) before raising autonomy; low verification maturity demands tight human oversight (§1.5).
 
-### **2.5 Managing Technical and Comprehension Debt at Agentic Speed**
+### **2.5 Technical and Comprehension Debt: Avoiding the Singularity**
 
-To counter the rapid accumulation of shortcuts and context drift (§1.3), teams keep structural liabilities continuously visible (`P1 – Living Architecture`). Technical debt is the gap between the current realized architecture and the structure required to sustain future change without friction. Under agentic delivery, debt accumulates across five distinct dimensions:
+Keep liabilities visible (`P1 – Living Architecture`) against shortcuts/context drift (§1.3); technical debt—gap between realized and frictionless future-change architecture—accumulates across five distinct agentic-delivery dimensions: **Code:** localized duplication, convoluted logic, suboptimal constructs within one component; **Architectural:** cross-component coupling, eroded contexts, bypassed abstractions—hardest to remediate once entrenched; **Production infrastructure:** fragile pipelines, manual releases, observability gaps slowing verification/recovery; **Context/prompt:** stale views, contradictory ADRs, bloated instructions degrading model reasoning; **Comprehension:** code, tests, AI docs stay green while humans lose mental models—blinding organizations in novel outages or high-stakes architectural pivots.
 
-> * **Code debt:** Localized duplication, convoluted logic, and suboptimal constructs within a single component.
-> * **Architectural debt:** Cross-component coupling, eroded bounded contexts, and bypassed abstractions—hardest to remediate once entrenched.
-> * **Production infrastructure debt:** Fragile pipelines, manual release steps, and observability blind spots that slow verification and recovery.
-> * **Context and prompt debt:** Stale textual architecture views, contradictory ADRs, and bloated agent instructions that degrade model reasoning.
-> * **Comprehension debt:** Cognitive drift where code, automated tests, and even AI-updated documentation remain clean and green, yet no human on the team retains an accurate mental model of how the system actually works—leaving the organization blind during novel outages or high-stakes architectural pivots.
+Unchecked rapid generation accelerates **technical debt singularity** drift—navigating brittle abstractions and lost understanding consumes all engineering capacity. Prevent comprehension debt via `P4 – Power of Small`, WIP discipline (§2.4), ADR sparring (§2.2), seam reviews (§1.5), architecture/postmortem walkthroughs (§7.3). A shared debt registry links all five to quality attributes, risk/remediation; AI scans diffs, dependency graphs/doc drift, scheduling repayment alongside feature delivery.
 
-Left unchecked, rapid generation accelerates drift toward a **technical debt singularity**, where engineering capacity is consumed entirely by navigating brittle abstractions and lost human understanding. Teams prevent comprehension debt specifically through `P4 – Power of Small` and WIP discipline (§2.4), active human sparring on one-way-door ADRs (§2.2), high-signal human review at structural seams (§1.5), and regular architecture and postmortem walkthroughs (§7.3). Across all five dimensions, teams maintain a shared technical debt registry tying each item to affected quality attributes, business risk, and remediation plans—using AI to scan diffs, dependency graphs, and doc drift so repayment is scheduled transparently alongside feature delivery.
+### **2.6 Multi-Stage Guardrails, Inner Agent Reviews, and Telemetry Loops**
 
-### **2.6 Implementing Continuous Feedback Loops, Inner Agent Reviews, and Guardrails**
+Continuously validate architectural decisions against realized architecture (`P5 – Full Agentic Lifecycle`) to counter §1.3 bottlenecks: **collect** pipeline and production measurements, **assess** outcomes against quality attribute scenarios (§2.3), **schedule** incremental refinements, and **implement** adjustments.
 
-To counter the human review bottlenecks of §1.3, every architectural decision is validated continuously against the realized architecture (`P5 – Full Agentic Lifecycle`) through a four-step feedback loop: **collect measurements** from pipelines and production, **assess** outcomes against quality attribute scenarios (§2.3), **schedule** incremental refinements, and **implement** adjustments.
+Three pipeline mechanisms (§1.5):
 
-Executing §1.5's operating dynamics inside the delivery pipeline relies on three connected mechanisms:
-
-> * **Multi-stage deterministic guardrail execution:** Fast structural checks—linting, type checking, dependency and layer fitness functions, and schema validation—run locally or pre-commit so coding agents receive instant deterministic failure signals and self-correct in seconds. Comprehensive contract suites, security and license scans, and integration checks execute in CI and pre-merge queues.
-> * **Internal agent-to-agent review loops before human review:** Deterministic static tools cannot verify every architectural concern, such as whether domain logic leaked into an adapter, whether an implementation honors the spirit of an ADR, or whether naming distorts the ubiquitous language. Before a human reviewer is ever notified, independent reviewer agents inspect the change against living context, ADRs, and quality rubrics in an automated inner loop—sending findings directly back to the coding agent to resolve. Humans are brought in only once deterministic guardrails and internal agent reviews pass (or when agents escalate an unresolved tradeoff requiring human judgment), delivering the high-signal review experience defined in §1.5.
-> * **Production telemetry closing the loop:** Continuous runtime telemetry—latency, throughput, error budgets, resource and cost metrics—feeds real operational evidence back into upcoming architectural decisions.
+* **Multi-stage deterministic guardrails:** Run linting, types, dependency/layer fitness, and schema checks locally or pre-commit so coding agents self-correct in seconds; run contract, security/license, and integration suites in CI pre-merge.
+* **Internal agent-to-agent reviews:** Independent reviewer agents check living context, ADRs, and rubrics for adapter leaks, ADR spirit, or ubiquitous-language drift, returning findings to coding agents; humans review only once checks pass or tradeoffs escalate (§1.5).
+* **Production telemetry:** Feed latency, throughput, error budgets, resource, and cost metrics into architectural decisions.
 
 ```mermaid
 flowchart LR
@@ -227,123 +196,115 @@ flowchart LR
 
 #### **Measuring Architectural Health Over Vanity Velocity**
 
-Evaluating an Agentic Architecture practice by volume metrics—such as lines of code generated or pull requests opened per week—is an anti-pattern that actively rewards bloat, fragmentation, and comprehension debt. Teams track outcome-oriented architectural health indicators instead:
+Volume metrics (lines generated, weekly pull requests) reward bloat, fragmentation, and comprehension debt; track outcome indicators:
 
-> * **Change failure and rollback rate:** Whether accelerated delivery preserves production stability.
-> * **Inner-loop self-correction vs. escaped defect rate:** How effectively deterministic guardrails and internal reviewer agents catch boundary or contract violations before human review or production.
-> * **Review lead time and diff size (`P4 – Power of Small`):** Whether changes stay small, comprehensible, and fast to verify.
-> * **Cross-boundary coupling trend:** Direction of dependency violations and ratcheted legacy debt (§2.4) over time.
-> * **Living-context freshness:** Alignment between active code, textual architecture views, and ADRs.
-
----
-
-# **Chapter 3: Data, Semantics, and Boundaries**
-
-### **3.1 Data as Shared Meaning and Machine-Readable Context**
-
-Applications and implementation frameworks turn over regularly, whereas enterprise data persists and compounds value across system generations. Because coding agents can regenerate service internals rapidly (`P4 – Power of Small`), domain modeling and semantic precision become decisive architectural skills: clean internals cannot rescue a system built on ambiguous data semantics.
-
-Raw data—unstructured bits and bytes—gains value only as it rises through the **DIKW hierarchy** into structured **information**, actionable **knowledge**, and systemic **wisdom**. Without explicit domain semantics, overloaded entity names and ambiguous fields cause both engineers and coding agents to misinterpret business intent and introduce silent cross-domain coupling.
-
-**Domain-Driven Design (DDD)** addresses this risk by aligning each bounded context (§2.4) around an explicit ubiquitous language shared by domain experts, engineers, and coding agents. Storing domain glossaries, typed schemas, and invariant rules directly in version control turns tacit domain knowledge into machine-readable living context (`P1 – Living Architecture`), ensuring coding agents preserve business invariants during implementation and refactoring.
-
-### **3.2 Polyglot Data and Interaction Paradigms**
-
-Modern distributed systems rarely fit a single storage or transport model. Selecting how data is persisted, streamed, and exchanged requires matching technical paradigms to concrete access patterns and quality attribute scenarios (§2.3) across three dimensions:
-
-> * **Persistence (data at rest):** Combining relational engines (for ACID transactions and relational integrity) with purpose-fit stores—key–value, document, wide-column, graph, and semantic/vector stores—matched to query shape, scale, and retrieval needs.
-> * **Messaging and streaming (asynchronous motion):** Using durable event logs, pub/sub brokers, and queues to decouple producers from consumers and absorb bursty workloads.
-> * **Request-driven and real-time protocols (synchronous and interactive motion):** Using request–response and bidirectional protocols—such as HTTP, gRPC, and WebSockets—where low-latency queries or interactive sessions are required.
-
-Distributing state across polyglot stores introduces fundamental tradeoffs—trading consistency against availability during network partitions (**CAP theorem**), and against latency during normal operation (**PACELC**). Where strict auditability or specialized read views are required, **Event Sourcing** records every state change as an immutable sequence of domain events rather than overwriting rows in place, frequently paired with **Command Query Responsibility Segregation (CQRS)** to separate write validation from tailored read projections. Applying `P3 – Just-in-Time Decisions`, teams defer one-way commitments to dedicated analytical lakes or specialized secondary indexes until measurable workload scenarios justify their operational cost.
-
-### **3.3 Data Ownership, Immutability, and Contract Evolution**
-
-Clear semantics and well-chosen storage engines still fail if services share underlying tables or mutate state across boundaries. Sustaining evolvability (§2.3) requires strict discipline across ownership, immutability, and contract evolution:
-
-> * **Single-writer ownership, immutability, and rich metadata:** Each core business entity has exactly one owning component responsible for enforcing its invariants and lifecycle. Other services and agents never mutate that entity directly; they change it only through the owner's domain interface. Favor immutability wherever practical: model domain events, value objects, and cross-boundary copies as immutable, and prefer append-only state transitions over in-place updates. Data may be replicated across boundaries—as CQRS projections, read replicas, or event-carried state—but such copies are read-only, eventually consistent, and traceable back to their owner. Where a consumer only needs to refer to an entity, it passes a stable identifier rather than a payload. Immutability makes concurrent agent work safe, turns many changes into reversible ones (`P3 – Just-in-Time Decisions`), and leaves an auditable history; where regulations demand erasure, patterns such as crypto-shredding reconcile the two. Pairing owned data with explicit **metadata** (schema structure, lineage, provenance, freshness, and sensitivity) enables automated governance across pipelines.
-> * **Promoting ownership rules into deterministic guardrails:** A coding agent inspecting a local read replica or shared database cluster may be tempted to write directly to foreign tables as a shortcut. Following §1.5's promotion dynamic, teams encode the single-writer rule as an automated architecture and dependency test that blocks write access to non-owned tables, schemas, or event topics.
-> * **Safe schema and contract evolution:** Storage schemas, API specifications, and event payloads act as dual-role artifacts (§1.5) versioned alongside code. Teams preserve backward compatibility via **Postel's law** (conservative producers, tolerant consumers) and execute breaking changes safely through the **Expand and Contract** pattern—adding new fields alongside old ones, migrating consumers incrementally, and removing legacy structures only after verification. Consumer-driven contract tests in CI enforce these rules deterministically on every change.
-
-Chapter 9 (§9.1) extends these data ownership, metadata, and immutable event-log disciplines to production systems where runtime agents query and act on live state.
+* **Change failure and rollback rate:** Verify accelerated delivery preserves production stability.
+* **Inner-loop self-correction vs. escaped defects:** Measure guardrail and agent boundary/contract catches before human review or production.
+* **Review lead time and diff size (`P4 – Power of Small`):** Keep changes small, comprehensible, verifiable.
+* **Cross-boundary coupling trend:** Track dependency violations and ratcheted legacy debt (§2.4).
+* **Living-context freshness:** Align active code, textual architecture views, and ADRs.
 
 ---
 
-# **Chapter 4: Security as an Architectural Concern**
+# **Chapter 3: Semantic Precision: Data Ownership, Meaning, and Contracts**
 
-### **4.1 Security in Agentic Delivery and Shifting Left**
+### **3.1 Shared Meaning, Ubiquitous Language, and Machine-Readable Context**
 
-Ubiquitous connectivity, strict privacy laws, and expanding regulatory mandates make security a foundational architectural concern. Sound security requires explicit tradeoffs across the **CIA triad**—balancing **confidentiality** (authorized data access), **integrity** (valid, authorized state transitions), and **availability** (sustained operation despite malice or error)—against usability, latency, scalability, and cost.
+Applications turn over; enterprise data persists and compounds value. As coding agents regenerate internals (`P4 – Power of Small`), semantic precision proves decisive: clean code cannot rescue ambiguous data.
 
-Rapid code generation makes treating security as a late pre-release audit untenable. Shift-left security follows from `P2 – Quality Attributes First` and `P5 – Full Agentic Lifecycle`—and from `P3 – Just-in-Time Decisions`, because trust boundaries, identity models, and cryptographic foundations are one-way doors that warrant deliberate early attention:
+Raw data rises through the **DIKW hierarchy** into **information**, **knowledge**, and **wisdom**. Overloaded names and ambiguous fields mislead engineers and agents, causing silent cross-domain coupling.
 
-> * **Measurable security scenarios:** Expressing confidentiality, integrity, and availability requirements as testable quality attribute scenarios (§2.3) rather than vague aspirations.
-> * **Explicit access matrices and trust boundaries:** Defining which human roles, services, and delivery pipelines may read, mutate, or trigger sensitive operations across bounded contexts.
-> * **Security hygiene in the adaptable agentic baseline:** Encoding established verification standards—such as the **OWASP Application Security Verification Standard (ASVS)**—into the team's adaptable agentic baseline (§1.4) so coding and reviewer agents treat secure defaults as non-negotiable constraints from the first prompt.
-> * **Delivery-time provenance, IP safety, and regulatory compliance:** Regulated enterprises adopting agentic delivery must demonstrate human accountability and supply-chain integrity. Teams pair human-owned ADRs (§2.2) and commit/pull-request provenance metadata (recording agent participation alongside explicit human sign-off) with deterministic Software Bill of Materials (SBOM) and open-source license scanners in CI guardrails to prevent intellectual-property contamination and satisfy audit mandates.
+**Domain-Driven Design (DDD)** aligns each bounded context (§2.4) around ubiquitous language. Versioned glossaries, typed schemas, and invariants form machine-readable context (`P1 – Living Architecture`), preserving business rules during changes.
 
-### **4.2 Continuous Threat Modeling Across Application and Delivery Surfaces**
+### **3.2 Polyglot Persistence, Event Motion, and Consistency Tradeoffs**
 
-Before selecting defensive controls, teams examine what can go wrong through an iterative four-phase threat modeling loop—**understand, analyze, mitigate, and validate**—executed continuously as boundaries evolve rather than once up front. Threats are prioritized strictly by **likelihood** and **potential impact** so engineering effort targets the highest-exposure risks first.
+Modern distributed systems rarely fit one storage/transport model; paradigms match access patterns, quality attribute scenarios (§2.3) across three dimensions: **persistence:** ACID relational engines, purpose-fit key–value, document, wide-column, graph, semantic/vector stores for query, scale, retrieval; **asynchronous motion:** event logs, pub/sub brokers, queues decouple producers/consumers, absorbing bursts; **synchronous/interactive motion:** request–response, bidirectional protocols (HTTP, gRPC, WebSockets) handle low-latency queries, interactive sessions.
 
-Combining complementary lenses prevents blind spots: bottom-up component analysis via **STRIDE** (*Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege*) exposes weaknesses across interfaces and data flows, while top-down **attack trees** decompose adversary goals into concrete exploitation paths. Teams supplement these with structured risk frameworks and threat taxonomies—including **PASTA**, **VAST**, **OCTAVE**, **CAPEC**, **NIST SP 800-30** and **NIST SP 800-154**, the **OWASP Top 10 for LLM Applications**, and the **OWASP Agentic AI threat taxonomy**.
+Distributing state trades consistency against network-partition availability (**CAP theorem**) and normal-operation latency (**PACELC**). For strict auditability or specialized read views, **Event Sourcing** logs immutable domain events without overwriting rows, pairing **CQRS** to separate write validation from tailored read projections. Per `P3 – Just-in-Time Decisions`, defer dedicated analytical-lake or secondary-index one-way commitments until measurable workload scenarios justify operational cost.
 
-Under agentic delivery, threat modeling spans both the application's external interfaces and the AI-assisted engineering pipeline itself:
+### **3.3 Single-Writer Ownership, Immutability, and Contract Evolution**
 
-> * **Delivery-pipeline prompt injection:** Untrusted text inside issue trackers, pull-request comments, or third-party code tricking a coding or review agent into altering build scripts or exfiltrating workspace data.
-> * **Repository context poisoning:** Malicious or unreviewed edits to living architecture descriptions or baseline instruction files biasing subsequent code generation toward insecure patterns—reinforcing why §2.1 subjects documentation diffs to the full review funnel.
-> * **Dependency and package supply-chain attacks:** Compromised libraries or hallucinated package names ("slopsquatting") introduced during rapid dependency selection.
-> * **Over-privileged delivery credentials:** Coding agents or CI runners granted broad developer or cloud-admin tokens that exceed the scope of their assigned task.
+Sharing tables or mutating cross-boundary state breaks systems despite clear semantics and storage; evolvability (§2.3) demands ownership, immutability, and contract evolution.
 
-Production products that expose autonomous runtime agents to untrusted end-user inputs and external tools extend this threat model in §9.2.
+One owner enforces each core business entity's invariants and lifecycle; services and agents mutate it via its domain interface, never directly. Model domain events, value objects, and cross-boundary copies immutably where practical, preferring append-only state transitions over in-place updates. Replicated CQRS projections, read replicas, or event-carried state stay read-only, eventually consistent, and owner-traceable; entity-reference consumers pass stable identifiers, not payloads. Immutability enables safe concurrent agent work, reversible changes (`P3 – Just-in-Time Decisions`), and auditable history, while patterns such as crypto-shredding reconcile immutability with regulatory erasure. Explicit **metadata** (schema, lineage, provenance, freshness, sensitivity) automates owned-data governance.
 
-### **4.3 Zero Trust, Delivery Containment, and Real Security Over Theater**
+Agents inspecting local replicas or shared clusters may write foreign tables directly; architecture/dependency tests (§1.5) block non-owned table, schema, or event-topic writes.
 
-Perimeter-based **zones of trust**—assuming actors inside a corporate or private cloud network are inherently safe—fail in distributed cloud environments and agent-assisted workflows alike. Effective containment requires **Zero Trust**: assuming networks are hostile and authenticating, authorizing, and constraining every service, engineer, and coding agent on every interaction.
+Storage schemas, API specs, and event payloads are code-versioned dual-role artifacts (§1.5). **Postel's law** (conservative producers, tolerant consumers) preserves backward compatibility; **Expand and Contract** adds fields, migrates consumers incrementally, and removes verified legacy structures—enforced deterministically per change by CI consumer-driven contract tests.
 
-Four architectural tactics anchor security across application components and delivery environments:
-
-> * **Strong authentication and scoped authorization:** Pairing strong identity verification (SSO, multifactor authentication) with fine-grained Role-Based or Attribute-Based Access Control (**RBAC/ABAC**). Coding and CI agents never inherit a developer's unrestricted workstation credentials; they execute with ephemeral, task-scoped, least-privilege tokens.
-> * **Sandboxed execution and centralized secrets management:** Running coding agents and automated verification tasks inside isolated sandboxes with restricted network egress. Secrets are managed centrally and injected strictly at runtime or pipeline execution boundaries so raw credentials never enter model context windows, prompt logs, or generated code.
-> * **Encryption, auditing, and nonrepudiation:** Protecting sensitive data in transit and at rest with strong cryptography, backed by digital signatures and tamper-resistant audit logs linking state changes and deployments to accountable principals.
-> * **Availability and resource containment:** Defending applications and build infrastructure against denial-of-service, ransomware, and runaway automation loops via rate limiting, CI/token quotas, elastic scaling, and immutable backups.
-
-Sustaining security across operations (`P5 – Full Agentic Lifecycle`) combines continuous security telemetry and breach-readiness drills with risk-proportional human oversight. On high-blast-radius one-way doors—identity and access policy changes, production schema migrations, cryptographic or financial logic—teams enforce multi-person (**"four-eyes"**) review, representing the deep end of §1.5's earned-autonomy scale and countering both automation errors and **social engineering**.
-
-Conversely, architects actively dismantle **security theater**—static spreadsheets, detached sign-off queues, and legacy organizational scar tissue that add low-signal ceremony without reducing risk. Relying on deterministic pipeline guardrails (static analysis, secret scanning, SBOM/dependency vetting) and the internal agent review loop (§2.6) keeps human security reviewers focused on high-signal architectural threats, while §9.2 extends Zero-Trust containment to runtime agents operating on behalf of end users.
+Chapter 9 (§9.1) extends ownership, metadata, and immutable event-log disciplines to production runtime agents.
 
 ---
 
-# **Chapter 5: Scalability as an Architectural Concern**
+# **Chapter 4: Securing the Agentic Lifecycle: Threat Surfaces and Zero Trust**
 
-### **5.1 Scalability Fundamentals and Supply–Demand Forces**
+### **4.1 Shift-Left Security, ASVS Baselines, and Supply-Chain Provenance**
 
-Scalability is a system's ability to handle growing or shrinking workloads by adjusting resource capacity and cost proportionally. It trades off directly against latency, availability, consistency, and FinOps efficiency (§2.3). Always-connected systems face sudden demand spikes without human intermediaries buffering incoming traffic, making scalability an architectural baseline from the start.
+Ubiquitous connectivity, strict privacy laws, and expanding regulatory mandates make security foundational: balance the **CIA triad**—**confidentiality** (authorized access), **integrity** (valid state), and **availability** (resilience)—against usability, latency, scalability, and cost.
 
-Architects evaluate scalability by balancing **demand drivers**—concurrent users, active sessions, transactions, and asynchronous events—against **supply resources** across compute, memory, storage I/O, software concurrency, and operational capacity. Teams combine **vertical scaling** (adding CPU, memory, or I/O to single nodes—simple, but bounded by hardware and cost ceilings) with **horizontal scaling** (distributing load across stateless instances). While cloud platforms automate resource provisioning, cloud elasticity cannot rescue an unscalable application design.
+Rapid generation breaks late audits. `P2 – Quality Attributes First`, `P5 – Full Agentic Lifecycle`, and `P3 – Just-in-Time Decisions` shift security left because trust boundaries, identity, and cryptography are one-way doors:
 
-### **5.2 Core Architectural Tactics: Data, Caching, and Decoupling**
+* **Measurable scenarios:** Express CIA targets as testable quality attribute scenarios (§2.3).
+* **Access matrices and trust boundaries:** Specify roles, services, and pipelines reading, mutating, or triggering sensitive operations across bounded contexts.
+* **Baseline hygiene:** Embed the **OWASP Application Security Verification Standard (ASVS)** into the adaptable agentic baseline (§1.4) so agents enforce secure defaults.
+* **Provenance and compliance:** Pair human ADRs (§2.2) and commit/pull-request provenance metadata (agent participation plus human sign-off) with deterministic Software Bill of Materials (SBOM) and open-source license scanners in CI guardrails for supply-chain integrity, IP safety, and audit readiness.
 
-Because stateful persistence layers are harder to scale horizontally than stateless compute, scalability tactics address data contention first before adding distributed complexity:
+### **4.2 Continuous Threat Modeling: Code, Context, and Pipeline Surfaces**
 
-> * **Data-tier replication before sharding:** Following `P3 – Just-in-Time Decisions`, teams relieve database contention by separating transactional writes from read workloads via read replicas and CQRS projections (§3.2), deferring irreversible **partitioning and sharding** commitments until simpler distribution options are exhausted.
-> * **Multi-layer caching:** Serving repeated reads from fast memory reduces downstream compute and database load across three tiers: **database object caches** (hot query results), **application object caches** (expensive intermediate computations), and **proxy or edge caches** (static and cacheable HTTP/API responses).
-> * **Stateless execution:** Externalizing session and workflow state into distributed caches or datastores keeps compute nodes **stateless**, allowing load balancers to distribute requests evenly without sticky-session hotspots.
-> * **Asynchronous decoupling and granular units:** Replacing blocking call chains with durable queues and event streams following the **smart endpoints and dumb pipes** pattern decouples producer peaks from consumer throughput. Decomposing volatile domains into small services or serverless functions (`P4 – Power of Small`) allows independent scaling of hot paths while weighing cold-start and operational tradeoffs.
+Teams run four continuous phases (**understand, analyze, mitigate, validate**) as boundaries evolve, prioritizing by **likelihood** and **potential impact**.
 
-### **5.3 Operational Visibility and Overload Containment**
+Pairing bottom-up **STRIDE** (*Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege*) on interfaces and data flows with top-down **attack trees** prevents blind spots, plus **PASTA**, **VAST**, **OCTAVE**, **CAPEC**, **NIST SP 800-30/154**, **OWASP Top 10 for LLM Applications**, and **OWASP Agentic AI threat taxonomy**.
 
-Adding capacity alone cannot prevent cascading failures when a downstream dependency slows down. Applying `P5 – Full Agentic Lifecycle`, teams pair continuous saturation telemetry—throughput, queue depth, tail latency, and connection utilization—with **seven** complementary runtime containment mechanisms:
+Agentic delivery covers interfaces and the pipeline:
 
-> 1. **Autoscaling and health checks:** Dynamically adding or retiring compute instances from real-time load signals while routing traffic solely to verified healthy nodes.
-> 2. **Throttling and load shedding:** Enforcing per-client or per-tenant rate limits and deliberately dropping excess low-priority load early so critical workflows survive traffic surges.
-> 3. **Bulkheads and fail-fast timeouts:** Partitioning thread pools, connection pools, and compute quotas across dependencies while enforcing short timeouts so stalled calls release resources immediately.
-> 4. **Circuit breakers:** Detecting elevated downstream failure or timeout rates and tripping open temporarily—returning fast fallbacks while giving impaired dependencies room to recover.
-> 5. **Backpressure:** Using bounded queues and flow-control signals to force upstream producers to slow down when consumers saturate, preventing unbounded memory growth.
-> 6. **Retries with exponential backoff, jitter, and idempotency:** Spacing retry attempts progressively with randomized jitter against idempotent endpoints so transient glitches do not amplify into synchronized retry storms.
-> 7. **Graceful degradation and feature toggles:** Dynamically disabling non-essential features (such as recommendations or heavy analytics) under acute load to protect core business transactions.
+* **Prompt injection:** Untrusted issues, PRs, or third-party code trick agents into altering builds or exfiltrating data.
+* **Context poisoning:** Unreviewed architecture or baseline edits bias generation toward insecure patterns (§2.1).
+* **Supply-chain attacks:** Rapid selection introduces compromised libraries or hallucinated packages ("slopsquatting").
+* **Over-privileged credentials:** Agents or CI runners hold broad developer or cloud-admin tokens.
 
-Because these mechanisms and §5.2's tactics serve multiple quality attributes simultaneously, Chapters 6 and 7 build directly on them from latency and fault-isolation perspectives rather than redefining them:
+Runtime agents with untrusted inputs and external tools extend this model (§9.2).
+
+### **4.3 Zero-Trust Sandboxes, Least Privilege, and Real Security Over Theater**
+
+Perimeter **zones of trust** fail in distributed clouds and agent-assisted workflows alike. **Zero Trust** assumes hostile networks, verifying and constraining services, engineers, and agents per interaction.
+
+Pair SSO/MFA with fine-grained **RBAC/ABAC**; coding and CI agents use ephemeral, task-scoped, least-privilege tokens, never developer workstation credentials. Isolate coding agents and verification tasks in sandboxes with restricted network egress, injecting centralized secrets at execution boundaries, keeping credentials from context, logs, and code. Protect sensitive data in transit and at rest with strong cryptography; signatures and tamper-resistant audit logs link state changes and deployments to accountable principals. Counter DoS, ransomware, and runaway loops with rate limits, quotas, scaling, and immutable backups.
+
+Sustaining operational security (`P5 – Full Agentic Lifecycle`) combines continuous telemetry, breach-readiness drills, and risk-proportional human oversight. Critical high-blast-radius one-way doors (IAM, schemas, crypto, finance) require **four-eyes** review (§1.5), countering automation errors and **social engineering**.
+
+Architects dismantle **security theater** (spreadsheets, detached sign-off queues) adding ceremony without reducing risk. Guardrails (static analysis, secret scanning, SBOM/dependency vetting) and §2.6 loops focus reviewers on architectural threats; §9.2 extends Zero-Trust containment to runtime agents serving end users.
+
+---
+
+# **Chapter 5: Scaling Under Load: Stateful Systems and Parallel Agent Pipelines**
+
+### **5.1 Supply, Demand, and the Limits of Cloud Elasticity**
+
+Scalability adjusts capacity and cost proportionally as workloads grow or shrink, trading off against latency, availability, consistency, and FinOps efficiency (§2.3). Always-connected systems face sudden, unbuffered spikes, requiring upfront scalability. Architects balance **demand drivers** (users, sessions, transactions, events) against **supply resources** (compute, memory, storage, concurrency, operations), pairing **vertical scaling** (bounded node upgrades) with stateless **horizontal scaling**; cloud elasticity cannot rescue unscalable designs.
+
+### **5.2 Scaling Beyond Compute: Data Contention, Caching, and Decoupling**
+
+Stateful persistence layers scale harder horizontally than stateless compute; address data contention before distributed complexity.
+
+Separating writes/reads via replicas/CQRS projections (§3.2) relieves database contention, deferring irreversible **partitioning/sharding** (`P3 – Just-in-Time Decisions`) until exhausting simpler distribution options.
+
+Multi-layer caching—database object (hot query results), application object (expensive intermediate computations), proxy/edge (static/cacheable HTTP/API responses)—serves repeated reads from fast memory, cutting downstream compute/database load.
+
+Externalizing session/workflow state into distributed caches/datastores keeps compute nodes **stateless**, letting load balancers distribute requests evenly without sticky-session hotspots.
+
+Decouple asynchronously (**smart endpoints/dumb pipes**), replacing blocking call chains with durable queues/event streams. Decomposing volatile domains into small services/serverless functions (`P4 – Power of Small`) scales hot paths independently, weighing cold-start/operational tradeoffs.
+
+### **5.3 Saturation Telemetry and Seven Overload-Containment Mechanisms**
+
+Capacity alone cannot stop cascading failures when dependencies slow. Under `P5 – Full Agentic Lifecycle`, teams pair saturation telemetry (throughput, queue depth, tail latency, connection utilization) with seven mechanisms:
+
+1. **Autoscaling and health checks:** Scale instances dynamically; route only to healthy nodes.
+2. **Throttling and load shedding:** Cap tenant rates; drop low-priority load to protect critical workflows.
+3. **Bulkheads and fail-fast timeouts:** Isolate dependency pools and quotas; free stalled resources.
+4. **Circuit breakers:** Trip on failure/timeout spikes; return fast fallbacks while dependencies recover.
+5. **Backpressure:** Bound queues and slow producers, preventing unbounded memory growth.
+6. **Retries with exponential backoff, jitter, and idempotency:** Space randomized retries on idempotent endpoints, preventing storms.
+7. **Graceful degradation and feature toggles:** Disable non-essential features (recommendations, analytics) to protect core transactions.
 
 | Architectural Mechanism | Scalability (Ch. 5) | Performance (Ch. 6) | Resilience (Ch. 7) |
 |---|---|---|---|
@@ -355,144 +316,121 @@ Because these mechanisms and §5.2's tactics serve multiple quality attributes s
 | **Circuit breakers & backoff/jitter retries** | ○ Stops retry storms | ○ Fast-fails stalled calls | ● Enables recovery |
 | **Graceful degradation & feature toggles** | ● Sheds costly work | ○ Trims response work | ● Preserves core flows |
 
-### **5.4 Scaling the Architecture and Pipeline for Parallel Coding Agents**
+### **5.4 Scaling CI and Merge Queues for Parallel Coding Agents**
 
-Under agentic delivery, scalability also governs the engineering system itself—allowing parallel coding agents across domain-aligned teams (`P4 – Power of Small`, `P6 – Teams Mirror Domains`) to integrate changes continuously without gridlock. Building on §2.4's bounded-context partitioning, contract-first branching, and WIP discipline, teams eliminate integration bottlenecks in the verification pipeline:
+Agentic-delivery scalability governs engineering systems, preventing gridlock as parallel coding agents across domain-aligned teams (`P4 – Power of Small`, `P6 – Teams Mirror Domains`) integrate continuously; §2.4's bounded-context partitioning, contract-first branching, and WIP discipline eliminate verification-pipeline bottlenecks.
 
-> * **Horizontal CI capacity and merge-queue verification:** Parallel streams of generated changes quickly saturate sequential build servers—and two branches that pass isolated tests can still break shared invariants when combined (**semantic merge conflicts**). Teams scale test runners horizontally and enforce **merge queues** that execute deterministic guardrails and contract suites against the *combined target state* of queued changes before landing on the main branch, while the §2.6 review funnel keeps human review queues clear.
+Parallel generated changes saturate sequential build servers; branches passing isolated tests can break shared invariants when combined (**semantic merge conflicts**). Teams scale test runners horizontally to expand CI capacity; **merge queues** verify combined target state via deterministic guardrails and contract suites before main-branch landing; §2.6 clears human review queues.
 
-Scaling asynchronous runtime-agent workloads and multi-provider inference capacity in production is covered in §§9.3–9.4.
-
----
-
-# **Chapter 6: Performance as an Architectural Concern**
-
-### **6.1 Performance Fundamentals, Validation, and Core Tactics**
-
-Performance measures how effectively a system meets timing requirements—**response time (latency)**, **turnaround time**, and **throughput**—within available resources under expected load. It behaves as a resource-contention model: response times stay roughly flat while utilization remains comfortably below capacity, then rise sharply and non-linearly as utilization approaches saturation.
-
-Because timing targets trade off against modifiability, consistency, scalability, and FinOps cost, teams avoid premature micro-optimization (`P3 – Just-in-Time Decisions`) and anchor design in measurable quality attribute scenarios (§2.3). Distributed evaluations account specifically for synchronous cross-service chatter, serverless cold starts, cloud network hops, and normal-operation PACELC tradeoffs between low latency and strict consistency (§3.2).
-
-In keeping with `P5 – Full Agentic Lifecycle`, teams detect contention early through lightweight performance modeling, automated **continuous performance testing** in delivery pipelines, and distributed tracing. When measurements surface bottlenecks, tactics address three latency levers (complementing the shared caching and flow-control mechanisms in §5.3's matrix):
-
-> * **Reducing per-request work and demand:** Moving non-essential synchronous steps off the critical path into asynchronous queues; consolidating overly chatty internal service calls; and optimizing hot-path algorithms, serialization formats, and memory allocation.
-> * **Eliminating blocking waits:** Maximizing non-blocking I/O and concurrent execution across independent downstream calls, while applying §5.2's caching tiers specifically to eliminate repeated network and disk round-trips.
-> * **Aligning data access structures:** Matching physical storage to hot queries through targeted indexes, materialized views, selective read-model denormalization (§3.3), purpose-fit storage engines, full-text search, and batched writes.
-
-### **6.2 Performance of the Agentic Delivery Loop**
-
-In agentic delivery, engineering performance is governed by the latency of the generate–verify cycle and the signal density of agent context:
-
-> * **Sub-minute local feedback loops:** Coding agents iterate fastest when deterministic guardrails (§2.6) return pass/fail signals in seconds. Sluggish builds and monolithic test runs stall agent self-correction and burn compute budgets. Teams optimize build caching, incremental compilation, and affected-target test selection so local verification stays rapid while full end-to-end suites run in parallelized CI (§5.4).
-> * **Lean context for fast, accurate reasoning:** Bloated instruction files and sprawling documentation inflate prompt processing latency and dilute model attention. Structuring living context via progressive disclosure (§2.1) keeps prompt payloads compact, improving both agent response speed and code quality.
-
-Runtime inference latency budgets, time-to-first-token (TTFT) optimization, streaming, and hybrid retrieval are addressed in §9.3.
+§§9.3–9.4 cover asynchronous runtime-agent and multi-provider production inference scaling.
 
 ---
 
-# **Chapter 7: Resilience as an Architectural Concern**
+# **Chapter 6: Performance Under Saturation and Fast Agentic Feedback Loops**
 
-### **7.1 Resilience Fundamentals and Recovery Tradeoffs**
+### **6.1 Saturation Curves, Continuous Testing, and Three Latency Levers**
 
-Complex distributed systems experience hardware, network, and software defects continuously. Resilience shifts focus from pure fault avoidance toward anticipating, absorbing, and recovering from inevitable disruptions. A **fault** is a localized defect or abnormal condition inside a component; a **failure** occurs when that fault escalates into an observable inability of the system to serve its users.
+Performance measures **response time (latency)**, **turnaround time**, and **throughput** within resource limits; latency stays flat below capacity, spiking non-linearly near saturation.
 
-Because eliminating all faults is economically impossible, resilient architectures optimize **Mean Time to Recover (MTTR)** over **Mean Time Between Failures (MTBF)**. Business recovery commitments are expressed through **Recovery Point Objective (RPO)**—maximum tolerable data loss window—and **Recovery Time Objective (RTO)**—maximum tolerable service downtime. Defining RPO and RTO targets follows `P2 – Quality Attributes First`, while selecting the underlying disaster-recovery topology follows `P3 – Just-in-Time Decisions`: active–active multi-region replication is an expensive one-way door committed just in time when business scenarios justify the cost and complexity.
+Timing trades off against modifiability, consistency, scalability, and FinOps cost. Anchor design in §2.3 scenarios over micro-optimization (`P3 – Just-in-Time Decisions`); evaluate synchronous chatter, serverless cold starts, cloud hops, and PACELC tradeoffs (§3.2).
 
-Teams verify resilience through quality attribute scenarios (§2.3) spanning five sequential capabilities:
+Per `P5 – Full Agentic Lifecycle`, detect contention early via modeling, **continuous performance testing**, and distributed tracing; target three levers (§5.3):
 
-> * **Recognize:** Detecting anomalies, silent degradation, or stalled dependencies rapidly via health checks and watchdogs.
-> * **Isolate:** Containing faults within bounded blast radii so one impaired component cannot exhaust shared resources elsewhere.
-> * **Protect:** Shielding healthy upstream and downstream services from overload cascades during recovery.
-> * **Mitigate:** Sustaining core user journeys through graceful degradation, cached fallbacks, or compensating workflows.
-> * **Resolve:** Restoring nominal capacity and reconciling state cleanly once the underlying fault clears.
+* **Reduce work:** Queue non-essential steps, consolidate chatty calls, and optimize algorithms, serialization, and memory.
+* **Eliminate waits:** Use non-blocking I/O, concurrent calls, and §5.2 caching to skip round-trips.
+* **Align storage:** Match hot queries with indexes, materialized views, denormalization (§3.3), purpose-fit engines, full-text search, and batched writes.
 
-### **7.2 Blast-Radius Containment and Distributed State Recovery**
+### **6.2 Optimizing Generate–Verify Latency and Context Signal Density**
 
-At the execution tier, resilience composes the seven runtime mechanisms introduced in §5.3—viewing bulkheads, fail-fast timeouts, circuit breakers, backpressure, load shedding, jittered idempotent retries, and graceful degradation specifically as blast-radius barriers that keep localized faults from cascading across service boundaries.
-
-Execution containment alone is insufficient if partial failures corrupt persistent state. Extending Chapter 3's consistency models, resilient architectures avoid distributed **two-phase commits**—which hold cross-service locks and sacrifice availability during partitions—in favor of **Distributed Sagas**. A saga decomposes a cross-domain workflow into sequential local transactions; when a downstream step fails, explicit **compensating transactions** undo preceding steps semantically to restore eventual consistency. Beneath the application tier, cross-zone replication, automated checksum and integrity verification, and immutable, corruption-aware backups defend state against bit rot, operator mistakes, and tampering.
-
-### **7.3 Chaos Engineering, Operational Readiness, and Recovering from Agentic Coding Regressions**
-
-Untested recovery paths routinely fail during real incidents. Under `P5 – Full Agentic Lifecycle`, teams validate resilience continuously through shift-left fault injection and **chaos engineering**—deliberately introducing latency, packet loss, dependency blackouts, and instance terminations to confirm that circuit breakers trip, fallbacks engage, and MTTR targets hold.
-
-Technical mechanisms rely equally on socio-technical readiness: aligning **disaster recovery (DR)** topologies with RPO/RTO targets, maintaining crisp runbooks and escalation paths, and running **blameless postmortems**. Under agentic delivery, postmortems serve a dual architectural purpose: they convert operational surprises into new deterministic guardrails (§1.5), and they actively rebuild shared team mental models against comprehension debt (§2.5).
-
-Finally, resilience extends to recovering from subtle, probabilistic regressions in agent-generated code:
-
-> * **Treating generated diffs as hypotheses (`P4 – Power of Small`):** Even with strong inner review loops (§2.6), non-deterministic code changes can introduce subtle edge-case regressions. Keeping changes small and scoped to single bounded contexts, deploying behind feature toggles and progressive canary rollouts, and automating instant rollback on telemetry regressions ensure escaping defects are isolated and reverted in minutes.
-
-Resilience controls for non-deterministic runtime-agent reasoning loops, tool faults, and external state mutations appear in §9.4.
+Agentic delivery depends on generate–verify latency and context signal density. Agents iterate fastest when deterministic guardrails (§2.6) return pass/fail in seconds; slow builds and monolithic tests stall self-correction, burning compute. Caching, incremental compilation, and affected-target selection speed local verification; full end-to-end suites run in parallel CI (§5.4). Bloated instructions and docs inflate latency, diluting attention; progressive disclosure (§2.1) compacts context, boosting speed and quality. §9.3 covers inference latency budgets, TTFT, streaming, and hybrid retrieval.
 
 ---
 
-# **Chapter 8: Software Architecture and Emerging Technologies**
+# **Chapter 7: Designing for Failure: Blast Radius, Sagas, and Rapid Recovery**
 
-### **8.1 Architecture-Led Adoption and Tradeoff Evaluation**
+### **7.1 Expecting Failure: MTTR, RPO/RTO, and Five Recovery Stages**
 
-Emerging technologies—from next-generation AI capabilities and verifiable trust ledgers to edge autonomy and post-quantum cryptography—create intense pressure to act fast. Without architectural discipline, organizations oscillate between endless theoretical evaluation and rushing fragile prototypes straight into production.
+Eliminating continuous hardware/network/software defects in complex distributed systems is uneconomical; resilience trades fault avoidance for anticipating, absorbing, recovering from disruptions, optimizing **MTTR** over **MTBF**. **Faults** (localized component defects/abnormal conditions) cause **failure**—observable user-service inability.
 
-Agentic coding sharpens this hazard by making functional prototypes and minimum viable products (MVPs) effortless to generate. A polished demo assembled in an afternoon creates a seductive illusion of production readiness while omitting quality attributes, domain boundaries, and operational controls—forcing costly ground-up rewrites once real load arrives. An architecture-led approach treats early experimentation as structured discovery governed by four principles:
+`P2 – Quality Attributes First` sets maximum tolerable business recovery commitments—**RPO** (data-loss window), **RTO** (service downtime); `P3 – Just-in-Time Decisions` selects disaster-recovery topology, committing expensive one-way doors—active–active multi-region replication—just-in-time when justified.
 
-> * **Anchor experiments in scenarios (`P2 – Quality Attributes First`):** Evaluate novel technologies against measurable quality attribute scenarios (§2.3)—latency, throughput, auditability, security, and unit cost—rather than functional novelty alone.
-> * **Defer irreversible lock-in (`P3 – Just-in-Time Decisions`):** Use time-boxed architectural spikes and explicit readiness criteria to validate assumptions before committing core workflows to immature dependencies.
-> * **Encapsulate novelty behind clean seams (`P4 – Power of Small`):** Isolate experimental components behind narrow, domain-owned interfaces so volatile implementations can be replaced or retired without ripple effects.
-> * **Require full-lifecycle readiness (`P5 – Full Agentic Lifecycle`):** Include automated verification, deployment pipelines, and production telemetry in spike exit criteria from day one.
+Quality attribute scenarios (§2.3) verify five sequential capabilities: **Recognize** (rapidly detect anomalies, silent degradation, stalled dependencies via health checks/watchdogs), **Isolate** (bound fault blast radii against impaired components exhausting shared resources), **Protect** (shield healthy upstream/downstream services from recovery overload cascades), **Mitigate** (sustain core user journeys via graceful degradation, cached fallbacks, compensating workflows), **Resolve** (restore nominal capacity, cleanly reconcile state once faults clear).
 
-Architects also translate market enthusiasm into transparent systemic tradeoffs for business stakeholders. Adopting decentralized consensus ledgers, specialized hardware, or novel protocols carries concrete consequences across latency, throughput, regulatory compliance, and operational overhead; recording agreed boundaries and tradeoffs in human-owned ADRs (§2.2) aligns stakeholders before capital is locked in.
+### **7.2 Blast-Radius Barriers, Distributed Sagas, and Immutable Backups**
 
-### **8.2 Absorbing AI Toolchain and Ecosystem Churn**
+Seven §5.3 blast-radius barriers (bulkheads, fail-fast timeouts, circuit breakers, backpressure, load shedding, jittered idempotent retries, graceful degradation) stop localized faults cascading across services.
 
-Technological churn is fiercest across foundation models, coding-agent harnesses, retrieval engines, and agent interoperability protocols, where capabilities and pricing shift monthly. Tight coupling to any single vendor harness or model API becomes an immediate evolvability liability (§2.3).
+Extending Chapter 3 against state corruption, **Distributed Sagas** replace lock-holding **two-phase commits** losing partition availability, sequencing local transactions whose **compensating transactions** semantically undo failures for eventual consistency.
 
-Teams insulate both their delivery workflow and their software products from AI ecosystem churn through two practices:
+Cross-zone replication, automated checksums, and immutable, corruption-aware backups prevent bit rot, operator mistakes, and tampering.
 
-> * **Keeping agentic delivery vendor-neutral:** Because living context, adaptable agentic baselines, domain contracts, and deterministic guardrails reside in standard version-controlled files and portable CI pipelines (§1.4, §2.1) rather than proprietary tool memory, teams can upgrade or swap coding-agent harnesses and underlying models without losing architectural memory or weakening verification.
-> * **Isolating AI integrations behind domain adapters (`P4 – Power of Small`):** When products consume AI capabilities, foundation models and external protocols sit behind swappable adapter interfaces owned by the domain, backed by Chapter 3's data ownership, versioned schemas, and lineage/provenance metadata. When a superior model or protocol emerges, teams swap the adapter and verify compliance via automated contract tests without rewriting core business logic.
+### **7.3 Chaos Engineering, Blameless Postmortems, and Canary Rollbacks**
 
-When those AI integrations go beyond stateless inference calls to act as autonomous runtime agents planning and executing multi-step actions in production, they require the dedicated system architecture patterns of Chapter 9.
+Untested recovery paths fail in incidents; `P5 – Full Agentic Lifecycle` continuously validates resilience via shift-left fault-injection **chaos engineering** (latency, packet loss, dependency blackouts, instance terminations), confirming circuit breakers trip, fallbacks engage, MTTR targets hold.
+
+Socio-technical readiness matters equally: RPO/RTO-aligned **disaster recovery (DR)** topologies, runbooks, escalation paths, and **blameless postmortems** turning surprises into deterministic guardrails (§1.5) while rebuilding shared team mental models against comprehension debt (§2.5).
+
+Despite strong inner review loops (§2.6), `P4 – Power of Small` treats agent-generated, non-deterministic diffs as small, single-bounded-context hypotheses behind feature toggles and progressive canaries, automating instant rollback on telemetry regressions to isolate and revert escaping defects in minutes.
+
+§9.4 covers resilience controls for runtime-agent reasoning loops, tool faults, and external state mutations.
 
 ---
 
-# **Chapter 9: Architecting Agentic Systems**
+# **Chapter 8: Navigating Emerging Tech and Absorbing AI Toolchain Churn**
 
-While Chapters 1 through 8 focus on *agentic delivery*—how humans and coding agents build software—many modern products also embed foundation models and autonomous **runtime agents** inside the production system itself. Runtime agents plan dynamically, retrieve enterprise context, and invoke external tools on behalf of users, introducing probabilistic behavior, non-trivial marginal unit costs, and novel attack surfaces into live operations. Applying the principles of Agentic Architecture to runtime products keeps probabilistic autonomy safely bounded inside deterministic system design.
+### **8.1 Beyond Demo-Ware: Scenario-Driven Technology Adoption**
+
+New AI, verifiable trust ledgers, edge autonomy, and post-quantum cryptography push teams toward endless theory or fragile prototypes. Effortless agentic MVPs and afternoon demos feign readiness—omitting quality attributes, boundaries, and operational controls until load forces costly rewrites. Architecture-led discovery:
+
+* **`P2 – Quality Attributes First`:** Anchor experiments in quality attribute scenarios (§2.3): latency, throughput, auditability, security, cost.
+* **`P3 – Just-in-Time Decisions`:** Defer lock-in via time-boxed spikes and readiness criteria before committing to immature dependencies.
+* **`P4 – Power of Small`:** Encapsulate experiments behind narrow, domain-owned interfaces to replace volatile code cleanly.
+* **`P5 – Full Agentic Lifecycle`:** Require automated verification, pipelines, and production telemetry in day-one exit criteria.
+
+Architects translate hype into tradeoffs: consensus ledgers, specialized hardware, and novel protocols affect latency, throughput, regulatory compliance, and operational overhead; human-owned ADRs (§2.2) align stakeholders before capital lock-in.
+
+### **8.2 Swappable Adapters and Portable Context**
+
+Churn hits models, harnesses, retrieval engines, and protocols hardest; capabilities and pricing shift monthly. Tight coupling to one vendor harness or model API becomes an evolvability liability (§2.3). Two practices insulate delivery workflows and software products from AI ecosystem churn:
+
+- Store context, baselines, contracts, and guardrails in versioned files and portable CI (§1.4, §2.1); avoid proprietary tool memory so swapping harnesses or models preserves memory and verification.
+- Hide models and protocols behind domain-owned swappable adapters (`P4 – Power of Small`), backed by Chapter 3 data ownership, versioned schemas, and lineage/provenance metadata. Swap adapters for superior models; verify via contract tests without rewriting core logic.
+
+---
+
+# **Chapter 9: Architecting Agentic Systems: Bounding Probabilistic Runtimes**
+
+Chapters 1–8 cover *agentic delivery*, while production products embed foundation models and **runtime agents**. They plan dynamically, retrieve enterprise context, and invoke external tools, introducing probabilistic behavior, marginal unit costs, and attack surfaces. Agentic Architecture bounds autonomy inside deterministic design.
 
 ### **9.1 The Seam Between Deterministic Domains and Probabilistic Agents**
 
-A foundational rule of agentic system design (`P4 – Power of Small`) is separating deterministic domain invariants from probabilistic reasoning. Core business rules, state invariants, and data ownership remain inside deterministic bounded contexts (Chapter 3); runtime agents operate as orchestrators and adapters outside that core, interacting strictly through authorized, strongly typed domain contracts—never bypassing service APIs to query or mutate underlying datastores directly.
+Foundationally (`P4 – Power of Small`), separate probabilistic reasoning from deterministic bounded contexts (Chapter 3) holding core business rules, state invariants, and data ownership; outside, runtime agents orchestrate/adapt via authorized, strongly typed contracts, never bypassing APIs to query/mutate datastores.
 
-Three data disciplines from Chapter 3 make runtime agent behavior reliable and auditable:
-
-> * **Machine-readable semantics:** Exposing domain glossaries, typed tool schemas, and explicit invariant descriptions gives runtime agents unambiguous business concepts rather than raw, overloaded field names.
-> * **Trustworthy retrieval metadata:** Enforcing single-component data ownership paired with rich metadata—lineage, provenance, freshness, and sensitivity—ensures retrieval-augmented generation (RAG) and context pipelines feed agents authoritative, permission-filtered facts.
-> * **Immutable action logs:** Recording every autonomous state transition and tool invocation in an append-only event log or Event Sourcing stream (§3.2) enables deterministic state reconstruction, replay debugging, and a verifiable audit trail of autonomous behavior.
+Three Chapter 3 data disciplines ensure reliable, auditable agents. **Machine-readable semantics** (domain glossaries, typed tool schemas, explicit invariant descriptions) provide unambiguous concepts over overloaded fields. **Trustworthy retrieval metadata** (single-component ownership, lineage, provenance, freshness, sensitivity) ensures RAG/context pipelines feed agents authoritative, permission-filtered facts. **Immutable action logs** record autonomous transitions/tool calls in append-only/Event Sourcing (§3.2) for deterministic state reconstruction, replay debugging, and verifiable audit trails.
 
 ### **9.2 Runtime Threat Surfaces and On-Behalf-Of Zero-Trust Identity**
 
-Exposing autonomous agents to live traffic transfers Chapter 4's agentic threat categories (§4.2)—prompt injection, context poisoning, supply-chain compromise, and over-privileged credentials—into an open, multi-tenant runtime environment. Guided by the OWASP Top 10 for LLM Applications and the OWASP Agentic AI threat taxonomy, runtime threat modeling focuses on three production-specific amplifiers:
+Live traffic brings §4.2 threats (prompt injection, context poisoning, supply-chain compromise, over-privileged credentials) into multi-tenant runtimes; OWASP LLM Top 10 and Agentic AI taxonomies highlight three amplifiers:
 
-> * **Cross-boundary indirect injection and memory poisoning:** Untrusted external content (emails, web pages, uploaded documents, third-party API payloads) hijacking live agent goals, or adversarial entries corrupting shared retrieval indexes and persistent cross-session memory across tenants.
-> * **Dynamic tool and plugin exposure:** Runtime tool discovery or third-party tool gateways returning manipulated payloads or executing unintended side effects.
-> * **Confused-deputy privilege escalation:** Chained runtime tool invocations exceeding the authority of the human end user who triggered the session.
+* **Cross-boundary injection and memory poisoning:** Untrusted emails, web pages, uploads, or APIs hijack goals or corrupt shared indexes and cross-tenant memory.
+* **Dynamic tool/plugin exposure:** Discovery or third-party gateways return manipulated payloads or unintended side effects.
+* **Confused-deputy escalation:** Chained calls exceed user authority.
 
-Extending §4.3's Zero-Trust controls—isolated tool sandboxes, restricted egress, and gateway secret injection outside context windows—runtime identity enforces strict user delegation:
+Extending §4.3 Zero-Trust controls (sandboxes, restricted egress, out-of-context secrets), runtime identity enforces delegation:
 
-> * **On-behalf-of token intersection:** Runtime agents never operate under static superuser service accounts; each task receives an ephemeral RBAC/ABAC token scoped to the strict intersection of the initiating end user's permissions and the narrow action requested.
-> * **Dual-principal nonrepudiation:** Tamper-resistant audit trails record both the initiating human user and the acting runtime agent across every tool invocation and state change.
+* **On-behalf-of tokens:** Ephemeral RBAC/ABAC tokens—never static superusers—intersect user permissions and requested actions.
+* **Dual-principal nonrepudiation:** Tamper-resistant audits log user and agent across tool calls and state changes.
 
 ### **9.3 Unit Economics (FinOps), Asynchronous Scaling, and Inference Latency**
 
-Unlike traditional microservices where serving one additional request carries near-zero marginal cost, runtime agent invocations consume substantial inference compute and token budgets per user action. In agentic systems, **unit economics—balancing marginal cost per transaction against accuracy and latency**—becomes a first-class architectural tradeoff alongside distributed consistency tradeoffs like CAP and PACELC (§3.2). An architecture that meets functional and latency scenarios can still fail commercially if multi-step reasoning loops erode unit margins.
+Unlike microservices' near-zero marginal cost, runtime agents burn substantial compute and tokens per action. **Unit economics—balancing cost, accuracy, and latency**—joins CAP and PACELC (§3.2); reasoning loops erode margins even when functional and latency targets hold.
 
-Architects govern runtime scale, cost, and responsiveness together across two structural tiers:
+* **Asynchronous loops:** Planning and tool loops span hundreds of milliseconds to minutes, breaking synchronous HTTP under bursts. Decouple via durable async queues, stateless workers, externalized state (§5.2), multi-provider load balancing, and jittered exponential backoff (§5.3), preventing brownout retry storms.
+* **TTFT vs. end-to-end latency:** Large prompts, bloated chunks, and verbose schemas inflate **time-to-first-token (TTFT)**; trim tools, bound context, and cache prefixes (**prompt caching**). Sequential **handoffs and multi-step turns** compound trajectory latency: set budgets, cut chatter, parallelize independent calls and sub-tasks, replace heavy lookups with **hybrid retrieval** (indexed/full-text and vector), cache equivalent answers (**semantic caching**), route classification/extraction to smaller models, reserving frontier models for hard reasoning. **Streaming** outputs and progress preserves multi-second responsiveness.
 
-> * **Asynchronous execution for variable-duration loops:** Multi-step planning and external tool loops vary from hundreds of milliseconds to minutes, making synchronous HTTP request handling brittle under bursty load. Production architectures decouple agent orchestration over durable asynchronous queues backed by stateless workers and externalized workflow state (§5.2), paired with multi-provider model load balancing and §5.3's jittered exponential backoff to prevent autonomous retry storms during provider brownouts.
-> * **Separating TTFT from end-to-end trajectory latency:** Latency engineering in agentic systems distinguishes two distinct bottlenecks. Large system prompts, bloated retrieval chunks, and verbose tool schemas inflate per-inference **time-to-first-token (TTFT)**—mitigated by trimming tool definitions, bounding retrieval context, and reusing static prefixes via **prompt caching**. Conversely, sequential **agent handoffs and multi-step reasoning turns** compound **end-to-end workflow latency**—mitigated by setting explicit end-to-end latency budgets, consolidating unnecessary multi-agent chatter, running independent tool calls and sub-tasks concurrently, pairing fast indexed/full-text lookups with vector search (**hybrid retrieval**) instead of routing simple lookups through heavy models, reusing equivalent answers via **semantic caching**, and routing routine classification or extraction steps to smaller, faster models while reserving frontier models for hard reasoning. Where multi-second reasoning is unavoidable, **streaming** partial outputs and progress events preserves perceived responsiveness.
+### **9.4 Runtime Control Catalogue, State Safety, and Dual-Dimension Governance**
 
-### **9.4 Consolidated Runtime Control Catalogue, State Safety, and Dual-Dimension Governance**
-
-Synthesizing §§9.2–9.3 with hard resource caps and output validation yields a single runtime control layer around every agent loop, where each control reinforces multiple quality attributes at once:
+§§9.2–9.3, resource caps, and output validation form a multi-attribute runtime control layer:
 
 | Runtime Control Category | Concrete Architectural Mechanisms | Quality Attributes Served |
 |---|---|---|
@@ -502,24 +440,22 @@ Synthesizing §§9.2–9.3 with hard resource caps and output validation yields 
 | **Routing & multi-tier caching** | Small-vs.-frontier model routing, prompt and semantic caching, hybrid retrieval (§9.3) | Performance, Scalability, FinOps Cost |
 | **Checkpoints & trajectory observability** | Risk-proportional human approval checkpoints, dual-principal audit logs, distributed trajectory tracing | Security, Auditability, Performance |
 
-When runtime agents mutate external state across multiple APIs or bounded contexts, containment controls must be paired with Chapter 7's state-recovery discipline:
-
-> * **Idempotent writes, sagas, and human checkpoints:** Every mutating tool endpoint must be idempotent and coordinated within compensating Distributed Sagas (§7.2) so partial multi-step failures roll back cleanly. On irreversible or high-blast-radius runtime actions—external payments, destructive data operations, permission changes—orchestrators pause at explicit human approval or escalation checkpoints, applying the deep end of §1.5's risk-proportional governance scale at runtime.
-> * **Dual-dimension quality governance (`P2 – Quality Attributes First`, `P5 – Full Agentic Lifecycle`):** Unlike deterministic software, agentic systems require continuous quality attribute scenarios (§2.3) and production telemetry across two dimensions simultaneously: **statistical and behavioral quality** (task accuracy, precision, recall, hallucination rate, policy compliance, and reasoning drift) and **runtime system behavior** (`p50, p95, and p99` latency across prompt assembly, inference, and tool calls; throughput; failure rates; and marginal token cost per resolved outcome). Before releasing autonomous workflows—and continuously thereafter—teams run adversarial fault-injection suites simulating malformed tool responses, provider timeouts, truncated context, and prompt-injection payloads to verify that guardrails and deterministic fallbacks hold under stress.
+* **Idempotent writes, sagas, human checkpoints:** Make mutating endpoints idempotent inside compensating Distributed Sagas (§7.2) across APIs/contexts for rollback; require human approval before irreversible or high-blast-radius actions—payments, destructive data ops, permission changes (§1.5).
+* **Dual-dimension governance (`P2 – Quality Attributes First`, `P5 – Full Agentic Lifecycle`):** Track scenarios (§2.3) and telemetry across **statistical/behavioral quality** (accuracy, precision, recall, hallucination, compliance, drift) and **runtime behavior** (`p50, p95, p99` prompt/inference/tool latency, throughput, failures, token cost/outcome). Run adversarial fault-injection (malformed tool responses, timeouts, truncated context, prompt injections) before release and continuously to verify guardrails and fallbacks.
 
 ---
 
 # **Chapter 10: Conclusion**
 
-### **10.1 What Changed and What Remained the Same**
+### **10.1 New Economics, Enduring Foundations**
 
-The enduring purpose of software architecture remains unchanged: enabling early, continuous business value through conscious tradeoffs across quality attributes, domain boundaries, design decisions, and structural debt—whether implementation code is authored by humans or generated by agents. Components never operate in isolation, and every explicit or implicit choice still materializes in the realized architecture serving users in production.
+Software architecture still delivers continuous business value via tradeoffs across quality attributes, domain boundaries, design decisions, and structural debt, whether humans or agents code. Components never operate in isolation; every choice shapes production.
 
-What has changed is the economics of code generation, the pace of structural drift, and the arrival of probabilistic actors across both the delivery pipeline and the runtime product. Detached documentation and periodic review boards cannot govern parallel streams of machine-generated changes. Keeping architectural intent active requires storing living context (§1.4, §2.1) alongside code in version control and backing it with automated verification that keeps humans firmly in command of system design.
+Changed code generation economics, faster structural drift, and probabilistic delivery and runtime actors drive parallel changes detached docs and reviews cannot govern. Store living context (§1.4, §2.1) with automated verification in version control so humans command design.
 
 ### **10.2 The Agentic Architecture Model at a Glance**
 
-Extending Continuous Architecture, Agentic Architecture builds on the practices of continuous delivery, DevOps, and DevSecOps to connect six guiding principles, eight observable pillars, and four architectural focus areas. Across all four focus areas, teams pair §1.5's probabilistic guidance and deterministic guardrails with inner agent review loops and production feedback (§2.6) so delivery speed strengthens long-term evolvability rather than accelerating entropy.
+Agentic Architecture extends Continuous Architecture via continuous delivery, DevOps, and DevSecOps, connecting six principles, eight pillars, and four focus areas. Across all four focus areas, pairing §1.5 probabilistic guidance with deterministic guardrails, inner agent review loops, and §2.6 production feedback lets speed strengthen evolvability, not entropy.
 
 ```mermaid
 flowchart TD
@@ -559,36 +495,34 @@ flowchart TD
   L --> F
 ```
 
-### **10.3 Practicing Architecture Today: Judgment and Human Agency**
+### **10.3 Judgment, Comprehension, and Human Agency**
 
-Automating routine syntax generation and documentation maintenance narrows the gap between architecture and implementation, making architectural judgment a daily capability inside every product team—backed by federated architectural stewardship (§1.5).
-
-Foundation models, agent harnesses, and ecosystem protocols will continue to evolve rapidly, yet the core of software architecture remains irreducibly human. Framing the right problem, aligning stakeholders with competing priorities, preserving genuine team comprehension, and standing accountable for consequential tradeoffs cannot be delegated to probabilistic machines. When engineering organizations combine living context, deterministic guardrails, and deliberate human agency, agentic speed turns from a source of structural fragility into a durable engineering advantage.
+Automating syntax and documentation narrows the architecture-implementation gap, embedding daily judgment in product teams with federated stewardship (§1.5). Models, harnesses, and protocols evolve fast, yet humans, not probabilistic machines, frame problems, align competing stakeholders, preserve comprehension, and own tradeoffs. Living context, deterministic guardrails, and human agency turn agentic speed into durable advantage.
 
 ---
 
 # **Appendix A: Glossary of Core Terms**
 
-> * **Adaptable agentic baseline:** The team-tailored, repository-resident starter kit of agent instructions, conventions, templates, and guardrail presets supplied as a service by the architect (§1.4).
-> * **Agentic delivery:** AI-assisted software engineering in which coding, testing, and review agents help human teams build and evolve systems (§1.2).
-> * **Agentic systems:** Production software products whose runtime behavior embeds foundation models and autonomous tool-calling agents (§1.2, Chapter 9).
-> * **Architect-as-a-service:** Enabling governance in which a federated architect role supports domain teams through baselines, contract stewardship, coaching, and sparring rather than approval queues (§1.5).
-> * **Comprehension debt:** Loss of human understanding of how a system works, even while its code, tests, and documentation remain green (§2.5).
-> * **Conceptual integrity:** System-wide coherence of design principles, domain boundaries, and interaction patterns across a software product (§1.3, §1.5).
-> * **Deterministic guardrails:** Automated, executable checks—fitness functions, dependency rules, contract tests, schema validators, and security/license scans—that produce repeatable pass/fail outcomes and block non-compliant changes from shipping (§1.5).
-> * **Earned autonomy:** Scaling the level of required human review proportionally with decision reversibility, blast radius, and the codebase's automated verification maturity rather than enforcing uniform manual gates (§1.5).
-> * **Fitness function:** An objective, automated test or metric evaluation that verifies whether an implementation preserves a targeted architectural boundary or quality attribute threshold (§1.4, §2.6).
-> * **Living context:** Repository-resident textual architecture views, domain glossaries, contracts, ADRs, and technical debt records updated alongside code with AI assistance and verified through the same review pipeline (§1.4, §2.1).
-> * **One-way vs. two-way doors:** Distinguishing high-cost or irreversible architectural commitments (one-way doors requiring just-in-time planning, AI sparring, and human-owned ADRs) from low-cost, easily reversible implementation choices (two-way doors decided rapidly) (`P3 – Just-in-Time Decisions`, §2.2).
-> * **Probabilistic guidance:** Natural-language and structured artifacts—living textual architecture, ADRs, agent instructions, glossaries, and plans—that are read and interpreted by humans and agents to steer *how* work is approached (§1.5).
-> * **Progressive disclosure (hierarchical context):** Structuring repository context from a concise root overview down to domain-scoped bounded-context details and on-demand historical records so agents and humans load only high-signal context relevant to their task (§2.1).
-> * **Realized architecture:** The actual structure and behavior of the software running in production, as opposed to detached up-front diagrams (§1.2).
+* **Adaptable agentic baseline:** Team-tailored repo kit—agent instructions, conventions, templates, guardrail presets—architects supply (§1.4).
+* **Agentic delivery:** AI-assisted engineering where coding, testing, review agents help human teams build/evolve systems (§1.2).
+* **Agentic systems:** Production software embedding foundation models and autonomous tool-calling runtime agents (§1.2, Chapter 9).
+* **Architect-as-a-service:** Federated architects support teams via baselines, contracts, coaching, sparring—not approval queues (§1.5).
+* **Comprehension debt:** Lost human understanding of systems despite green code, tests, docs (§2.5).
+* **Conceptual integrity:** System-wide coherence of principles, domain boundaries, and interaction patterns (§1.3, §1.5).
+* **Deterministic guardrails:** Executable checks (fitness functions, dependency, contract, schema, security/license scans) blocking non-compliant changes (§1.5).
+* **Earned autonomy:** Scaling human review with reversibility, blast radius, verification maturity over uniform gates (§1.5).
+* **Fitness function:** Automated test/metric verifying code preserves a boundary or quality threshold (§1.4, §2.6).
+* **Living context:** Repo architecture, glossaries, contracts, ADRs, debt AI-updated with code in shared reviews (§1.4, §2.1).
+* **One-way vs. two-way doors:** Irreversible commitments (just-in-time planning, AI sparring, human ADRs) vs. fast reversible choices (`P3 – Just-in-Time Decisions`, §2.2).
+* **Probabilistic guidance:** Interpretable artifacts (living architecture, ADRs, instructions, glossaries, plans) steering *how* humans and agents work (§1.5).
+* **Progressive disclosure (hierarchical context):** Layering context from root overview to bounded-context details and history so humans/agents load task-relevant context (§2.1).
+* **Realized architecture:** Actual production structure and behavior, unlike detached up-front diagrams (§1.2).
 
 ---
 
 # **Appendix B: Illustrative Repository Blueprint**
 
-> **Note:** Agentic Architecture prescribes *artifact roles*, not mandatory filenames or tool-specific folder conventions (§2.1). The vendor-neutral layout below illustrates one practical way teams organize hierarchical living context, an adaptable agentic baseline, dual-role domain contracts, and deterministic guardrails side by side in version control.
+Agentic Architecture prescribes artifact roles, not mandatory filenames or tool-specific folder conventions (§2.1). This vendor-neutral version-control layout colocates hierarchical living context, adaptable agentic baseline, dual-role domain contracts, and deterministic guardrails.
 
 ```text
 repo-root/
