@@ -1,5 +1,7 @@
 # AGENTIC ARCHITECTURE
 
+_Thomas Weber_
+
 ---
 
 ## **In a Nutshell**

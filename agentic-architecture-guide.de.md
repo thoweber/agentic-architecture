@@ -1,5 +1,7 @@
 # AGENTIC ARCHITECTURE
 
+_Thomas Weber_
+
 ---
 
 ## **Auf einen Blick**
