@@ -19,13 +19,13 @@ Unless otherwise noted, all conceptual text, chapters, glossaries, diagrams, inf
 ### Summary of Terms
 
 You are free to:
-- **Share** — copy and redistribute the material in any medium or format for any purpose, even commercially.
-- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
+- **Share** – copy and redistribute the material in any medium or format for any purpose, even commercially.
+- **Adapt** – remix, transform, and build upon the material for any purpose, even commercially.
 
 Under the following terms:
-- **Attribution** — You must give appropriate credit (including the creator's name, copyright notice, license notice, and a link to the material), provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
-- **ShareAlike** — If you remix, transform, or build upon the material and distribute your contributions publicly, you must distribute your contributions under the same license (`CC-BY-SA-4.0`) or a [compatible license](https://creativecommons.org/compatiblelicenses). Internal adaptations used solely within your organization do not need to be published.
-- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+- **Attribution** – You must give appropriate credit (including the creator's name, copyright notice, license notice, and a link to the material), provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- **ShareAlike** – If you remix, transform, or build upon the material and distribute your contributions publicly, you must distribute your contributions under the same license (`CC-BY-SA-4.0`) or a [compatible license](https://creativecommons.org/compatiblelicenses). Internal adaptations used solely within your organization do not need to be published.
+- **No additional restrictions** – You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
 
 > **Note on Systems Built Using This Framework:** The `CC-BY-SA-4.0` license applies to the Agentic Architecture framework materials themselves. Software architectures, systems, and documentation you create *using* the framework remain your own property under whatever license you choose.
 

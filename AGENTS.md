@@ -1,6 +1,6 @@
-# AGENTS.md — Agentic Architecture
+# AGENTS.md – Agentic Architecture
 
-This repository holds the conceptual framework and bilingual editions of **Agentic Architecture**—an evolution of *Continuous Architecture* for AI-assisted software engineering.
+This repository holds the conceptual framework and bilingual editions of **Agentic Architecture** – an evolution of *Continuous Architecture* for AI-assisted software engineering.
 
 ---
 
@@ -14,7 +14,7 @@ Agentic Architecture separates two distinct scopes:
 
 1. **Six Principles (*Why*):**
    - `P1 – Living Architecture`: Shared context evolves continuously alongside code, and structural debt stays visible.
-   - `P2 – Quality Attributes First`: Judgment centers on measurable quality attributes—evolvability, security, scalability, performance, resilience, and FinOps cost—rather than syntax.
+   - `P2 – Quality Attributes First`: Judgment centers on measurable quality attributes – evolvability, security, scalability, performance, resilience, and FinOps cost – rather than syntax.
    - `P3 – Just-in-Time Decisions`: Decide reversible *two-way doors* fast; treat irreversible *one-way doors* just in time with AI decision sparring and human-owned ADRs.
    - `P4 – Power of Small`: Small bounded contexts, tasks, and diffs limit blast radius, focus agent context, and preserve human comprehension.
    - `P5 – Full Agentic Lifecycle`: Architectural accountability spans plan, generate, verify, deploy, operate, and production telemetry feedback.
@@ -34,9 +34,9 @@ Agentic Architecture separates two distinct scopes:
 
 ### Operating Dynamics & Governance
 
-- **Federated Stewardship & Architect-as-a-Service:** "The architect" is an explicitly assigned role (not necessarily a job title) scaling by federation—stewarding conceptual integrity, cross-domain contracts, and the **adaptable agentic baseline** rather than acting as a centralized approval queue.
-- **Probabilistic Guidance vs. Deterministic Guardrails:** Guidance (*read and interpreted*—living architecture, ADRs, baselines, plans, glossaries) steers *how* work is approached; guardrails (*executed and blocking*—fitness functions, dependency/contract tests, schema and security scans) enforce *what* may ship. Dual-role contracts bridge both, and stable guidance is continuously promoted into guardrails.
-- **High-Signal Human Review & Earned Autonomy:** Deterministic checks and internal agent-to-agent review loops resolve routine drift before a human is notified. Remaining human review depth—and earned autonomy—scales with **reversibility**, **blast radius**, and **verification maturity**.
+- **Federated Stewardship & Architect-as-a-Service:** "The architect" is an explicitly assigned role (not necessarily a job title) scaling by federation – stewarding conceptual integrity, cross-domain contracts, and the **adaptable agentic baseline** rather than acting as a centralized approval queue.
+- **Probabilistic Guidance vs. Deterministic Guardrails:** Guidance (*read and interpreted* – living architecture, ADRs, baselines, plans, glossaries) steers *how* work is approached; guardrails (*executed and blocking* – fitness functions, dependency/contract tests, schema and security scans) enforce *what* may ship. Dual-role contracts bridge both, and stable guidance is continuously promoted into guardrails.
+- **High-Signal Human Review & Earned Autonomy:** Deterministic checks and internal agent-to-agent review loops resolve routine drift before a human is notified. Remaining human review depth – and earned autonomy – scales with **reversibility**, **blast radius**, and **verification maturity**.
 
 ---
 
@@ -54,7 +54,7 @@ Agentic Architecture separates two distinct scopes:
 ## 3. Repository Invariants & Workflows
 
 - **Progressive disclosure & tool neutrality:** Keep main chapters tool- and layout-agnostic; concrete folder examples belong solely in Appendix B.
-- **One canonical home per concept:** Avoid duplicating full explanations across chapters—link back via `§X.Y` instead, and bold key terms only on their first defining use.
+- **One canonical home per concept:** Avoid duplicating full explanations across chapters – link back via `§X.Y` instead, and bold key terms only on their first defining use.
 - **Principle & pillar consistency:** Always cite principles by exact handle (e.g., `P3 – Just-in-Time Decisions`) and keep the 8 pillar titles identical between guide and manifesto.
 - **Cross-file synchronization:** Updating English concepts requires checking `agentic-architecture-manifesto.md` and syncing the German editions (`agentic-architecture-guide.de.md`, `agentic-architecture-manifesto.de.md`).
 - **Skills to activate:**

@@ -17,7 +17,7 @@ Before translating, read [glossary-en-de.md](./references/glossary-en-de.md) so 
 ## 2. Preserve Register, Voice & Idiomatic German
 1. **Tone:** Match the authoritative, pragmatic register of German software-architecture literature (*Continuous Architecture*, *arc42*, *DDD*). Never produce word-for-word English calques or passive bureaucratic filler (*„es wird empfohlen, dass…“*).
 2. **`KI` vs. `AI`:** Use **KI** in German running prose (*„KI-gestützt“*, *„KI als Sparringspartner“*), while keeping English **AI** in fixed product or taxonomy names (*OWASP Agentic AI threat taxonomy*, *EU AI Act*).
-3. **Avoid term collisions:** Keep the canonical distinction between *probabilistische Leitlinien* (guidance—read and interpreted) and *deterministische Guardrails* (guardrails—executed and blocking). Never use *Leitplanken* for guidance.
+3. **Avoid term collisions:** Keep the canonical distinction between *probabilistische Leitlinien* (guidance – read and interpreted) and *deterministische Guardrails* (guardrails – executed and blocking). Never use *Leitplanken* for guidance.
 4. **Inclusive, natural phrasing:** Use crisp active forms and natural German noun phrases (*Ingenieurinnen und Ingenieure*, *Architektin / Architekt* introduced clearly at the role definition in §1.5).
 
 ## 3. Enforce Structural & Localization Rules
