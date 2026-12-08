@@ -13,20 +13,6 @@
 - **[The Agentic Architecture Manifesto](./agentic-architecture-manifesto.md)** – Start here for a concise statement of the philosophy and core convictions behind Agentic Architecture.
 - **[The Full Guide](./agentic-architecture-guide.md)** – Read the complete framework specification covering **Chapters 1–10**, **Appendix A** (Glossary of Core Terms), and **Appendix B** (Illustrative Repository Blueprint).
 
----
-
-## Repository Contents
-
-This repository contains the manifesto, the complete framework guide, and licensing terms.
-
-| Artifact | Description |
-|---|---|
-| [`agentic-architecture-manifesto.md`](./agentic-architecture-manifesto.md) | The Agentic Architecture Manifesto. |
-| [`agentic-architecture-guide.md`](./agentic-architecture-guide.md) | Full framework specification covering **Chapters 1–10**, **Appendix A** (Glossary of Core Terms), and **Appendix B** (Illustrative Repository Blueprint). |
-| [`LICENSE.md`](./LICENSE.md) | Full dual-licensing terms separating documentation/visuals from code and embedded examples. |
-
----
-
 ## License and Attribution
 
 **Agentic Architecture** is dual-licensed so that conceptual materials and any accompanying software or code examples are governed by the most appropriate open terms (see [`LICENSE.md`](./LICENSE.md) for the complete legal text):
